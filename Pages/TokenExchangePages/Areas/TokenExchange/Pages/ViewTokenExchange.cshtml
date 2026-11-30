@@ -1,0 +1,24 @@
+@page
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.AspRclExtensions.Pages
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages.ViewTokenExchange
+@inject IViewLocalizer localizer
+@{
+    var isCreatingNew = Model.PageModel?.Action == ModelAction.Create;
+    ViewBag.Title = isCreatingNew ? localizer["New token exchange"] : localizer["View token exchange"];
+}
+
+<link rel="stylesheet" href="/css/tokenexchange-tokens-view.css" />
+
+@if( Request.Query.Has(QueryString.Handler, Name.PageHandler(nameof(ViewTokenExchange.OnGetCreateTokenExchangeAsync))))
+{
+    @await Html.PartialAsync(Partials.TokenExchange.ViewTokenExchange.EditTokenExchange, model:@Model.PageModel)
+}else
+{
+    @await Html.PartialAsync(Partials.TokenExchange.ViewTokenExchange.DisplayTokenExchange, model:@Model.PageModel)
+}

@@ -1,0 +1,45 @@
+@page
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.LandlaeknirUi.TagHelpers.Navigation
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Index = System.Index
+@model Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages.Users
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["Users"];
+}
+<link rel="stylesheet" href="/css/authorization-users.css" />
+
+<style>
+    #search-results {
+        margin-top: .2em;
+    }
+    .htmx-indicator{
+        margin-left: .2em;
+    }
+</style>
+
+<input spellcheck="true"
+       class="search"
+       type="search"
+       name="query"
+       placeholder="@localizer["Begin typing to search..."]"
+       hx-post
+       hx-page="@nameof(Users)"
+       hx-page-handler="@Name.PageHandler(nameof(Users.OnPostSearchAsync))"
+       hx-trigger="keyup changed delay:500ms, search"
+       hx-target="#search-results"
+       hx-swap="innerHTML"
+       hx-indicator=".htmx-indicator"></input>
+
+<div class="htmx-indicator">
+    <loading-dots small></loading-dots>
+</div>
+
+<div id="search-results" class="users-main">
+    @await Html.PartialAsync(Partials.Authorization.Users.UsersList, model:Model)
+</div>

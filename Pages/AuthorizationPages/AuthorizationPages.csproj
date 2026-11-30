@@ -1,0 +1,242 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+    <PropertyGroup>
+        <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+        <AssemblyName>Directorate.Health.AuthorizationUI.Pages.Authorization</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Pages.Authorization</RootNamespace>
+        <!-- Critical to have static assets included in the final website -->
+        <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <PackageReference Include="Directorate.Health.Authorization.Service.Contracts" Version="2026.11.27.929" />
+        <PackageReference Include="Directorate.Health.Library.AspRclExtensions" Version="2026.9.22.1827" />
+        <PackageReference Include="directorate.health.library.asprclsourcegenerators" Version="2026.9.22.1827" />
+        <PackageReference Include="Directorate.Health.Library.LandlaeknirUi" Version="2026.9.22.1829" />
+        <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+        <PackageReference Include="Htmx" Version="1.13.0" />
+        <PackageReference Include="Htmx.TagHelpers" Version="1.13.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Resources\" />
+        <Folder Include="wwwroot\img\" />
+        <Folder Include="wwwroot\lib\" />
+    </ItemGroup>
+
+    <ItemGroup>
+        
+        <ProjectReference Include="..\..\Core\Providers\Providers.csproj" />
+        <ProjectReference Include="..\..\Managers\AuthManager\AuthManager.csproj" />
+        <ProjectReference Include="..\PagesShared\PagesShared.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Areas\Authorization\Pages\Index.cshtml" />
+      <AdditionalFiles Include="Areas\Authorization\Pages\_ViewImports.cshtml" />
+      <AdditionalFiles Include="Areas\Authorization\Pages\_ViewStart.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Roles\_RolesList.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_RolesList.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Roles\_EditRolesListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditRolesListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Roles.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Roles.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Roles\_DisplayRolesListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayRolesListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Users.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Users.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\ViewUser.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ViewUser.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Applications.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Applications.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Index.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Index.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Institutions.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Institutions.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Applications\_ApplicationsList.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_ApplicationsList.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Applications\_DisplayApplicationsListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayApplicationsListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Applications\_EditApplicationsListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditApplicationsListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Institutions\InstitutionsList.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>InstitutionsList.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Institutions\_EditInstitutionsListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditInstitutionsListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Institutions\_DisplayInstitutionsListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayInstitutionsListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Users\_UsersList.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_UsersList.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\Users\_UsersListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_UsersListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_DisplaySelectedUserEnabledState.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplaySelectedUserEnabledState.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_DisplayUserRolesListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayUserRolesListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_EditUserRolesListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditUserRolesListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_EditUser.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditUser.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_DisplayUser.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayUser.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Roles\_EditRolesListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditRolesListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Roles.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Roles.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Roles\_DisplayRolesListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayRolesListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Users.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Users.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\ViewUser.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ViewUser.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Applications.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Applications.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Index.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Index.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Institutions.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Institutions.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Applications\_ApplicationsList.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_ApplicationsList.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Applications\_DisplayApplicationsListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayApplicationsListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Applications\_EditApplicationsListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditApplicationsListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Institutions\InstitutionsList.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>InstitutionsList.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Institutions\_EditInstitutionsListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditInstitutionsListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Institutions\_DisplayInstitutionsListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayInstitutionsListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Users\_UsersList.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_UsersList.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\Users\_UsersListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_UsersListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_DisplaySelectedUserEnabledState.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplaySelectedUserEnabledState.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_DisplayUserRolesListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayUserRolesListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_EditUserRolesListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditUserRolesListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_EditUser.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditUser.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Authorization\Pages\Shared\ViewUser\_DisplayUser.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayUser.is.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+
+</Project>

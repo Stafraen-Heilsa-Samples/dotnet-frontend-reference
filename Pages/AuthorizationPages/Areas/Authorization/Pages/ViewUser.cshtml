@@ -1,0 +1,24 @@
+@page
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.AspRclExtensions.Pages;
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages.ViewUser
+@inject IViewLocalizer localizer
+@{
+    var isCreatingNew = Model.PageModel?.Action == ModelAction.Create;
+    ViewBag.Title = isCreatingNew ? localizer["New user"] : localizer["View user"];
+}
+
+<link rel="stylesheet" href="/css/authorization-users-view.css" />
+
+@if( Request.Query.Has(QueryString.Handler, Name.PageHandler(nameof(ViewUser.OnGetCreateUserAsync))))
+{
+    @await Html.PartialAsync(Partials.Authorization.ViewUser.EditUser, model:@Model.PageModel)
+}else
+{
+    @await Html.PartialAsync(Partials.Authorization.ViewUser.DisplayUser, model:@Model.PageModel)
+}

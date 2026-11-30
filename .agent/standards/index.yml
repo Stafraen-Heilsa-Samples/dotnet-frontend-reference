@@ -1,0 +1,53 @@
+architecture:
+  onion-architecture:
+    description: Onion Architecture layers, inward dependency flow, layer responsibilities
+  project-structure:
+    description: Solution layout, RCL organization, naming conventions, namespace rules
+
+ui:
+  htmx-patterns:
+    description: HTMX usage, HxTargets source generator, nameof references, OOB swaps, antiforgery
+  razor-pages:
+    description: RCLs, FromForm binding, PageModels folder, ModelAction, handler separation, backend contracts
+  localization:
+    description: Icelandic/English .resx resources, suffix naming, locale-sensitive formatting
+  error-handling:
+    description: Toast notifications, backend 5xx propagation, fetch/XHR/jQuery interceptors, HTMX error events, cooldown
+
+database:
+  resilient-data-access:
+    description: Guards against transient connection errors and silent disconnects using Polly and SqlClient
+
+authentication:
+  island-is:
+    description: Island.is OpenID Connect, multi-auth policy selector, SAGA tokens, cookie security
+
+dependency-injection:
+  service-registry:
+    description: IServiceRegistry auto-discovery, service lifetimes, validator registration
+
+logging:
+  serilog:
+    description: Serilog ECS format, bootstrap logger, traceid/spanid/correlation-id, no PII
+
+middleware:
+  pipeline-order:
+    description: Middleware registration order, HTMX middleware, library methods, dev-only middleware
+
+deployment:
+  kubernetes:
+    description: ArgoCD GitOps, Vault integration, health probes, Prometheus scraping
+  docker:
+    description: Dockerfile patterns, no build/test in Docker, entrypoint naming
+
+code-quality:
+  analyzers:
+    description: StyleCop, SonarAnalyzer, TreatWarningsAsErrors, EmitCompilerGeneratedFiles, XML docs
+
+testing:
+  unit-tests:
+    description: xUnit, FluentAssertions, Moq, 65% coverage target, Managers/Validators focus
+
+security:
+  security-rules:
+    description: Auth requirements, no PII in logs, CORS config, OWASP/CWE awareness, typed data only

@@ -1,0 +1,57 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.LandlaeknirUi.TagHelpers.Buttons
+@using Directorate.Health.Library.StandardProviders.Interfaces.Providers
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using Index = Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.Index
+@model Directorate.Health.Authorization.Contracts.Apikeys.Apikey
+@inject IDateDisplayTransformer dateDisplayTransformer
+@inject IApikeyMaskingProvider apikeyMaskingProvider
+@inject IViewLocalizer localizer
+<tr id="apikeys-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>@Model.Id</td>
+    <td>
+        <span style="font-size: .8em; margin-right: .2em"><a href="#" onclick="fetchApikeyValueToClipboard('@Model.Id');"><i class="fa-regular fa-paste"></i></a></span>
+        @($"{apikeyMaskingProvider.MaskSensitive(Model.Value)}...")
+    </td>
+    <td>
+        @(Model.Expires == null ? localizer["No expiry"] : $"{dateDisplayTransformer.DateAndTime(Model.Expires.Value)}")
+    </td>
+    <td>
+        @if (@Model.Enabled)
+        {
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               hx-patch
+               hx-page="@nameof(Index)"
+               hx-page-handler="@Name.PageHandler(nameof(Index.OnPatchDisableApikey))"
+               hx-vals='{"ApiKeyId": "@Model.Id"}'
+               hx-target="@HxTargets.Apikeys.Index.ApikeysListRow.ApikeysListRowId(Model.Id)"
+               hx-swap="outerHTML"
+            >@localizer["Disable"]</a>
+        }
+        else
+        {
+            <a href="#"
+               class="btn btn-small btn-ghost"
+               hx-patch
+               hx-page="@nameof(Index)"
+               hx-page-handler="@Name.PageHandler(nameof(Index.OnPatchReEnableApikey))"
+               hx-vals='{"ApiKeyId": "@Model.Id"}'
+               hx-target="@HxTargets.Apikeys.Index.ApikeysListRow.ApikeysListRowId(Model.Id)"
+               hx-swap="outerHTML"
+            >@localizer["Enable"]</a>
+        }
+    </td>
+    <td>
+        <circle-button
+            ghost small
+            asp-page="@nameof(ViewApikey)"
+            asp-route-apikeyid="@Model.Id"
+        ></circle-button>
+    </td>
+</tr>

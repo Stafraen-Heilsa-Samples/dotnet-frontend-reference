@@ -1,0 +1,82 @@
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IViewLocalizer localizer
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        @ViewData["Title"] : @localizer["Authorizations"]
+    </title>
+    <!-- HTMX Config:
+        AntiForgeryToken: must be enabled to allow POST and PATCH operations to work correctly https://khalidabuhakmeh.com/htmx-requests-with-aspnet-core-anti-forgery-tokens
+    -->
+    <meta name="htmx-config" includeAspNetAntiforgeryToken="true" />
+    <link rel="stylesheet" href="/css/view-transitions.css" />
+    <link rel="stylesheet" href="~/lib/fontawesome6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/toastify1.12.0/toastify.css" />
+    <link rel="stylesheet" href="~/lib/sweetalert2-11.26.18/sweetalert2.min.css" />
+    <link rel="stylesheet" href="/css/landlaeknirui/buttons.css" />
+    <link rel="stylesheet" href="/css/landlaeknirui/navigation/loading-dots.css" />
+    <link rel="stylesheet" href="/css/landlaeknirui/components/search.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/text.css" />
+    <link rel="stylesheet" href="/css/tables.css" />
+    <link rel="stylesheet" href="/css/buttons.css" />
+    <link rel="stylesheet" href="/css/inputs.css" />
+    <link rel="stylesheet" href="/css/toast.css" />
+    <style>
+        body {
+            font-family: Calibri, sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+        nav>ul>li {
+            border-top: .1em solid #DFEDFB;
+            margin-top: 1em;
+        }
+        nav>ul>li:first-child {
+            border-top: 0;
+            margin-top: 0;
+        }
+        nav li {
+            border-radius: unset;
+        }
+    </style>
+
+    <!--
+    Necessary, include the JS file that is mapped in line "app.MapHtmxAntiforgeryScript();"
+    https://github.com/khalidabuhakmeh/Htmx.Net/blob/main/Readme.md#htmx-and-anti-forgery-tokens
+    -->
+    <script src="@HtmxAntiforgeryScriptEndpoints.Path" defer></script>
+
+    @await RenderSectionAsync("head", required: false)
+    @await RenderSectionAsync("styles", required: false)
+</head>
+
+<body>
+<div class="layout">
+    <partial name="_Sidebar"/>
+    <content>
+        <partial name="_Header"/>
+        <main style="view-transition-name: main-content">
+            @RenderBody()
+        </main>
+    </content>
+</div>
+<script src="~/lib/htmx2.0.8/htmx.js"></script>
+<script src="~/lib/toastify1.12.0/toastify-js.js"></script>
+<script src="~/lib/sweetalert2-11.26.18/sweetalert2.all.min.js"></script>
+<script src="~/js/toasts.js"></script>
+<script src="~/js/editing.js"></script>
+<script src="~/js/hx-errorhandling.js"></script>
+<script src="~/js/clipboard.js"></script>
+<script src="~/js/hx-confirm.js"></script>
+<script src="~/js/hx-form-enter.js"></script>
+@await RenderSectionAsync("scripts", required: false)
+<footer>
+    @await RenderSectionAsync("footer", required: false)
+</footer>
+</body>
+</html>

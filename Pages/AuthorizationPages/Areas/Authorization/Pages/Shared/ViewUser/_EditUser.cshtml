@@ -1,0 +1,119 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Htmx.TagHelpers
+@using Directorate.Health.Library.AspRclExtensions.Pages;
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.PageModels.Users.SelectedUserModel
+@inject IDateTransformer dateTransformer
+@inject IViewLocalizer localizer
+@{
+    var isCreatingNew = Model.Action == ModelAction.Create;
+    ViewBag.Title = isCreatingNew ? @localizer["New user"] : @localizer["Edit User"];
+    ViewBag.AllRoles = Model.AllRoles;
+    ViewBag.AllApplications = Model.AllApplications;
+    ViewBag.AllInstitutions = Model.AllInstitutions;
+}
+<form
+    hx-put
+    hx-page="@nameof(ViewUser)"
+    hx-page-handler="@Name.PageHandler(nameof(ViewUser.OnPutUpdateUserAsync))"
+    hx-target="@HxTargets.This"
+    hx-swap="outerHTML">
+    <table class="users-selected-user-details">
+        <tr>
+            <td><label asp-for="@Model.SelectedUser.FullName" class="control-label">@localizer["Full Name"]</label></td>
+            <td><input asp-for="@Model.SelectedUser.FullName" maxlength="150"></td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.SelectedUser.NationalId" class="control-label">@localizer["National Id"]</label></td>
+            <td><input asp-for="@Model.SelectedUser.NationalId" maxlength="11"></td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.SelectedUser.Email" class="control-label">@localizer["Email"]</label></td>
+            <td><input asp-for="@Model.SelectedUser.Email" maxlength="320"></td>
+        </tr>
+        @if (!isCreatingNew)
+        {
+            <tr>
+                <td>@Html.LabelFor(m=> m.SelectedUser.Enabled)</td>
+                <td>@Html.EditorFor(m=> m.SelectedUser.Enabled)</td>
+            </tr>
+            <tr>
+                <td><label asp-for="@Model.SelectedUser.Created" class="control-label">@localizer["Created"]</label></td>
+                <td>@dateTransformer.ToDateFormat(Model.SelectedUser.Created)</td>
+            </tr>
+            <tr>
+                <td><label asp-for="@Model.SelectedUser.CreatedBy" class="control-label">@localizer["Created by"]</label></td>
+                <td>
+                    @if (Model.SelectedUser.CreatedBy != null)
+                    {
+                        @Model.SelectedUser.CreatedBy
+                    }
+                    else
+                    {
+                        <i>@localizer["Unknown"]</i>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+
+    <h3>@localizer["Access Roles"]</h3>
+    <table>
+        <tr>
+            <th>@localizer["Role"]</th>
+            <th>@localizer["Application"]</th>
+            <th>@localizer["Institution"]</th>
+            <th>@localizer["Valid from"]</th>
+            <th>@localizer["Valid to"]</th>
+            <th>@localizer["Enabled"]</th>
+            <th></th>
+        </tr>
+        @if (Model.SelectedUser.Roles != null && Model.SelectedUser.Roles.Length > 0)
+        {
+            @foreach (var role in Model.SelectedUser.Roles)
+            {
+                @await Html.PartialAsync(Partials.Authorization.ViewUser.EditUserRolesListRow, model: role)
+            }
+        }
+
+        <tr id="users-roles-add-new">
+            <td colspan="7">
+                <a href="#"
+                   class="btn btn-small btn-ghost"
+                   hx-get
+                   hx-page="@nameof(ViewUser)"
+                   hx-page-handler="@Name.PageHandler(nameof(ViewUser.OnGetAddNewRoleToUserAsync))"
+                   hx-vals='{"UserId": "@Model.SelectedUser.Id"}'
+                   hx-target="@HxTargets.Authorization.ViewUser.EditUser.UsersRolesAddNewId"
+                   hx-swap="beforebegin">
+                    @localizer["Add..."]
+                </a></td>
+        </tr>
+    </table>
+
+    <div class="btn-section">
+        <input type="hidden" asp-for="@Model.SelectedUser.Id">
+        <input type="hidden" asp-for="@Model.Action">
+
+        @if (!isCreatingNew)
+        {
+        <a class="btn btn-ghost"
+               asp-page="@nameof(ViewUser)"
+               asp-route-userid="@Model.SelectedUser.Id">@localizer["Cancel"]</a>
+        }
+    else
+    {
+        <a class="btn btn-ghost"
+               asp-page="@nameof(Users)">@localizer["Remove"]</a>
+    }
+
+        <button class="btn btn-destructive"
+                type="submit">@localizer["Save changes"]</button>
+    </div>
+</form>

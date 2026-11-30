@@ -1,0 +1,173 @@
+@using Directorate.Health
+@using Directorate.Health.Authorization.Contracts.Authorization.Tokens
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Index = Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages.Index
+@model Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.PageModels.SelectedTokenExchangeModel
+@inject IViewLocalizer localizer
+@{
+    var isCreatingNew = Model.Action == ModelAction.Create;
+    ViewBag.Title = isCreatingNew ? @localizer["New token exchange"] : @localizer["Edit token exchange"];
+    ViewBag.AllApplications = Model.AllApplications;
+    ViewBag.AllExchangeTypes = new SelectList(new[] { TokenExchangeType.JWKS, TokenExchangeType.Hekla });
+}
+<style>
+    /* Override the help text feel to have it break across lines */
+    .txt-small {
+        display: block;
+        padding: .3rem 0;
+    }
+</style>
+<form
+    hx-put
+    hx-page="@nameof(ViewTokenExchange)"
+    hx-page-handler="@Name.PageHandler(nameof(ViewTokenExchange.OnPutUpdateTokenExchangeAsync))"
+    hx-target="@HxTargets.This"
+    hx-swap="outerHTML">
+    <table class="tokenexchange-selected-details">
+        <tr>
+            <td><label asp-for="@Model.Selected.Name" class="control-label">@localizer["Name"]</label></td>
+            <td><input asp-for="@Model.Selected.Name" maxlength="150"></td>
+        </tr>
+        <tr>
+            <td>@localizer["Type"]</td>
+            <td><select asp-for="@Model.Selected.ExchangeType"
+                        asp-items="@ViewBag.AllExchangeTypes">
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.Description" class="control-label">@localizer["Description"]</label></td>
+            <td><textarea asp-for="@Model.Selected.Description" maxlength="500"></textarea></td>
+        </tr>
+
+        @if (!isCreatingNew)
+        {
+            <tr>
+                <td>@Html.LabelFor(m=> m.Selected.Enabled)</td>
+                <td>@Html.EditorFor(m=> m.Selected.Enabled)</td>
+            </tr>
+
+            <tr>
+                <td><label asp-for="@Model.Selected.CreatedBy" class="control-label">@localizer["Created by"]</label></td>
+                <td>
+                    @if (Model.Selected.CreatedBy != null)
+                    {
+                        @Model.Selected.CreatedBy
+                    }
+                    else
+                    {
+                        <i>@localizer["Unknown"]</i>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+
+    <h3>@localizer["JWKS Configuration"]</h3>
+    <table>
+        <tr>
+            <td><label asp-for="@Model.Selected.JwksUrl" class="control-label">@localizer["Jwks url"]</label></td>
+            <td><input asp-for="@Model.Selected.JwksUrl" maxlength="500"></td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.JwksRetentionHours" class="control-label">@localizer["Jwks cache time"]</label></td>
+            <td>
+                <span><input asp-for="@Model.Selected.JwksRetentionHours" max="999" min="0" type="number" step="1"> hour(s)</span>
+                <span class="txt-small">Leave empty or set to 0 to apply a default cache value of 72 hours</span>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.JwtIssuer" class="control-label">@localizer["Jwks issuer"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.JwtIssuer" maxlength="150">
+                <span class="txt-small">Leave empty to disable issuer verification for JWT tokens</span>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.JwtAudience" class="control-label">@localizer["Jwks audience"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.JwtAudience" maxlength="250">
+                <span class="txt-small">Leave empty to disable audience verification for JWT tokens</span>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.JwtNationalIdClaimName" class="control-label">@localizer["Jwks NationalId Claim"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.JwtNationalIdClaimName" maxlength="150">
+                <span class="txt-small">Only specify this when the national id is assigned to a claim with a name other than <i>"nationalId"</i></span>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.JwtPatientNationalIdClaimName" class="control-label">@localizer["Patient NationalId Claim"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.JwtPatientNationalIdClaimName" maxlength="150">
+                <span class="txt-small">The claim name for patient national ID in the incoming token. Defaults to <i>"patientNationalId"</i> when empty. If present in the token, this value will be copied to the EL token as "patientNationalId".</span>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.JwtUiLanguageClaimName" class="control-label">@localizer["UI Language Claim"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.JwtUiLanguageClaimName" maxlength="150">
+                <span class="txt-small">The claim name for UI language in the incoming token. Defaults to <i>"uiLanguage"</i> when empty. The value will be normalized to ISO 3166-1 country code, defaulting to "IS" if not recognizable.</span>
+            </td>
+        </tr>
+    </table>
+
+    <h3>@localizer["Application Access"]</h3>
+    <table>
+        <tr>
+            <th>@localizer["Application"]</th>
+            <th></th>
+        </tr>
+        @if (Model.Selected.Applications is { Length: > 0 })
+        {
+            foreach (var app in Model.Selected.Applications)
+            {
+                @await Html.PartialAsync(Partials.TokenExchange.ViewTokenExchange.EditTokenExchangeApplicationListRow, app)
+            }
+        }
+        else
+        {
+            // A token exchange must grant at least one application, so start with an empty row the user has to fill in
+            @await Html.PartialAsync(Partials.TokenExchange.ViewTokenExchange.EditTokenExchangeApplicationListRow,
+                                     new Directorate.Health.Authorization.Contracts.Authorization.Applications.Application { Id = 0 },
+                                     new ViewDataDictionary(ViewData) { ["IsNewRow"] = true })
+        }
+        <tr id="tokenexchange-apps-add-new">
+            <td colspan="2">
+                <a href="#"
+                   class="btn btn-small btn-ghost"
+                   hx-get
+                   hx-page="@nameof(ViewTokenExchange)"
+                   hx-page-handler="@Name.PageHandler(nameof(ViewTokenExchange.OnGetAddNewAppToTokenExchangeAsync))"
+                   hx-vals='{"TokenExchangeId": "@Model.Selected.Id"}'
+                   hx-target="@HxTargets.TokenExchange.ViewTokenExchange.EditTokenExchange.TokenexchangeAppsAddNewId"
+                   hx-swap="beforebegin">
+                    @localizer["Add..."]
+                </a></td>
+        </tr>
+    </table>
+
+    <div class="btn-section">
+        <input type="hidden" asp-for="@Model.Selected.Id">
+        <input type="hidden" asp-for="@Model.Action">
+
+        @if (!isCreatingNew)
+        {
+            <a class="btn btn-ghost"
+               asp-page="@nameof(ViewTokenExchange)"
+               asp-route-tokenexchangeid="@Model.Selected.Id">@localizer["Cancel"]</a>
+        }
+        else
+        {
+            <a class="btn btn-ghost"
+               asp-page="@nameof(Index)">@localizer["Cancel"]</a>
+        }
+
+        <button class="btn btn-destructive"
+                type="submit">@localizer["Save changes"]</button>
+    </div>
+</form>

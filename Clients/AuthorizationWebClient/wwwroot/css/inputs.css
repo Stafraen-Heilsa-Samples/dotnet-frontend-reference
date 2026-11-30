@@ -1,0 +1,5 @@
+input[type=text] {
+    /* Input boxes should fill all available space they have, unless specifically overridden */
+    width: -webkit-fill-available;
+    width: -moz-available;
+}

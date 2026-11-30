@@ -1,0 +1,150 @@
+/* Override the default values from toastify.css */
+.toastify {
+    padding: 0;
+    overflow-x: hidden;
+    border-radius: 4px;
+    display: flex;
+}
+
+/*
+    Limit the width of the box so that it
+    doesn't take up all of the screen
+ */
+.toast-text {
+    max-width: 50vw;
+    min-width: 20em;
+}
+
+/*  Close button */
+.toast-close {
+    background: rgb(254, 231, 223);
+    border: 0;
+    color: black;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1em;
+    opacity: 1;
+    padding: 0 5px;
+}
+
+.toast-info, .toast-warning, .toast-error {
+    box-shadow: rgba(85, 129, 197, 0.16) 0px 4px 30px;
+    box-sizing: border-box;
+    justify-content: space-between;
+    cursor: pointer;
+    direction: ltr;
+    font-weight: 300;
+    border-width: 1px;
+    border-style: solid;
+    overflow: hidden;
+
+    color: #1f2d53;
+    font-size: .9rem;
+    padding: .7em 1em;
+
+    min-height: 50px;
+    align-content: center;
+    border-color: transparent;
+}
+
+.toast-message{
+    display: flex;
+    flex-direction: row;
+    gap: .5em;
+}
+
+.toast-message svg {
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.toast-info {
+    background: rgb(212, 231, 250);
+    border-color: transparent;
+}
+.toast-wrapper-info .toast-close {
+    background: rgb(212, 231, 250);
+    color: rgb(39, 82, 160);
+}
+
+.toast-warning {
+    background: rgb(254, 249, 205);
+    border-color: transparent;
+}
+.toast-wrapper-warning .toast-close {
+    background: rgb(254, 249, 205);
+    color: rgb(182, 137, 0);
+}
+
+.toast-error {
+    background: rgb(254, 231, 223);
+    border-color: transparent;
+}
+.toast-wrapper-error .toast-close {
+    background: rgb(254, 231, 223);
+    color: rgb(201, 67, 94);
+}
+
+.toast-success {
+    box-shadow: rgba(85, 129, 197, 0.16) 0px 4px 30px;
+    background: rgb(215, 251, 220);
+    border-color: transparent;
+}
+.toast-wrapper-success .toast-close {
+    background: rgb(215, 251, 220);
+    color: rgb(28, 130, 95);
+}
+
+/* Animation inside the toast */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 99%;
+    margin: 1px;
+}
+
+.toast-progress:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.toast-progress-info {
+    background: rgb(212, 231, 250);
+}
+.toast-progress-info:before {
+    background: rgb(39, 82, 160);
+}
+.toast-progress-warning {
+    background: rgb(182, 137, 0);
+}
+.toast-progress-warning:before {
+    background: rgb(254, 249, 205);
+}
+.toast-progress-error {
+    background: rgb(201, 67, 94);
+}
+.toast-progress-error:before {
+    background: rgb(254, 231, 223);
+}
+.toast-progress-success {
+    background: rgb(28, 130, 95);
+}
+.toast-progress-success:before {
+    background: rgb(215, 251, 220);
+}
+
+.toast-progress.active:before {
+    animation: toast-progress 5s linear forwards;
+}
+
+@keyframes toast-progress {
+    100% {
+        right: 100%;
+    }
+}

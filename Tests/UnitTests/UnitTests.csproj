@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Directorate.Health.AuthorizationUI.Tests.UnitTests</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Tests.UnitTests</RootNamespace>
+        <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+        <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="coverlet.collector" Version="10.1.1">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="coverlet.msbuild" Version="10.1.1">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Directorate.Health.Library.Prometheus" Version="2026.10.26.1236" />
+        <PackageReference Include="Directorate.Health.Library.UnitTestFramework" Version="2026.9.22.1830" />
+        <PackageReference Include="FluentAssertions" Version="[7.2.0]" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" IncludeAssets="all" />
+        <PackageReference Include="Moq" Version="4.21.0" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Core\Providers\Providers.csproj" />
+      <ProjectReference Include="..\..\Managers\AuthManager\AuthManager.csproj" />
+    </ItemGroup>
+
+</Project>

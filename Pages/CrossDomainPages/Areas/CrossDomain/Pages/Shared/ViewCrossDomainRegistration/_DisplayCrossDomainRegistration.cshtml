@@ -1,0 +1,98 @@
+@using Directorate.Health
+@using Directorate.Health.Authorization.Contracts.Responses.Authorization
+@using Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.PageModels.SelectedCrossDomainRegistrationModel
+@inject IDateDisplayTransformer dateDisplayTransformer
+@inject IViewLocalizer localizer
+<section id="view-crossdomain-section">
+    <table class="tokenexchange-selected-details">
+        <tr>
+            <td>@localizer["ID"]</td>
+            <td>@Model.Selected.Id</td>
+        </tr>
+        <tr>
+            <td>@localizer["TokenExchange"]</td>
+            <td>@Model.Selected.TokenExchangeName (ID: @Model.Selected.TokenExchangeId)</td>
+        </tr>
+        <tr>
+            <td>@localizer["ApplicationId"]</td>
+            <td>@Model.Selected.ApplicationId</td>
+        </tr>
+        <tr>
+            <td>@localizer["RedirectUri"]</td>
+            <td>@Model.Selected.RedirectUri</td>
+        </tr>
+        <tr>
+            <td>@localizer["Redirect Mode"]</td>
+            <td>@(Model.Selected.RedirectMode == RedirectMode.NewWindow ? localizer["New Window"] : localizer["Redirect"])</td>
+        </tr>
+        <tr>
+            <td>@localizer["Code TTL"]</td>
+            <td>@Model.Selected.CodeTtlSeconds @localizer["seconds"]</td>
+        </tr>
+        <tr>
+            <td>@localizer["Clock Skew"]</td>
+            <td>@Model.Selected.ClockSkewSeconds @localizer["seconds"]</td>
+        </tr>
+        <tr>
+            <td>@localizer["Is Enabled"]</td>
+            <td>
+                @if (Model.Selected.Enabled)
+                {
+                    <i class="yes">@localizer["Yes"]</i>
+                }
+                else
+                {
+                    <i class="no">@localizer["No"]</i>
+                }
+            </td>
+        </tr>
+        <tr>
+            <td>@localizer["Description"]</td>
+            <td>@Model.Selected.Description</td>
+        </tr>
+        <tr>
+            <td>@localizer["Created"]</td>
+            <td>
+                <span>@dateDisplayTransformer.Date(Model.Selected.Created)</span> @localizer["by"]
+                <span>@Model.Selected.CreatedBy</span>
+            </td>
+        </tr>
+
+        @if (Model.Selected.Updated != null)
+        {
+            <tr>
+                <td>@localizer["Updated"]</td>
+                <td>
+                    <span>@dateDisplayTransformer.Date(Model.Selected.Updated.Value)</span> @localizer["by"]
+                    <span>@Model.Selected.UpdatedBy</span>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <div class="btn-section">
+        <button
+            hx-get
+            hx-page="@nameof(ViewCrossDomainRegistration)"
+            hx-page-handler="@Name.PageHandler(nameof(ViewCrossDomainRegistration.OnGetEditRegistrationAsync))"
+            hx-vals='{"RegistrationId": "@Model.Selected.Id"}'
+            hx-target="@HxTargets.CrossDomain.ViewCrossDomainRegistration.DisplayCrossDomainRegistration.ViewCrossdomainSectionId"
+            hx-swap="outerHTML"
+            class="btn">
+            @localizer["Modify..."]
+        </button>
+        <button
+            hx-delete
+            hx-page="@nameof(ViewCrossDomainRegistration)"
+            hx-page-handler="@Name.PageHandler(nameof(ViewCrossDomainRegistration.OnDeleteRegistrationAsync))"
+            hx-vals='{"registrationId": "@Model.Selected.Id"}'
+            hx-confirm="@localizer["Are you sure you want to permanently delete this cross-domain registration? This action cannot be undone."]"
+            class="btn btn-destructive">
+            @localizer["Delete registration"]
+        </button>
+    </div>
+</section>

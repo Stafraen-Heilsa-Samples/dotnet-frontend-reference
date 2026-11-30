@@ -1,0 +1,23 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.Authorization.Contracts.Apikeys.SettingType
+@inject IViewLocalizer localizer
+<tr id="apikeyssetting-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>@Model.Id</td>
+    <td>@Model.Name</td>
+    <td>@(Model.Enabled.HasValue && Model.Enabled.Value ? localizer["Yes"] : localizer["No"])</td>
+    <td>@Model.DefaultValue</td>
+    <td>@Model.Description</td>
+    <td><a href="#"
+           class="btn btn-small btn-ghost"
+           hx-get
+           hx-page="@nameof(ViewApikeySettings)"
+           hx-page-handler="@Name.PageHandler(nameof(ViewApikeySettings.OnGetEditSettingsAsync))"
+           hx-vals='{"SettingId": "@Model.Id"}'
+           hx-target="@HxTargets.Apikeys.ViewApikeySettings.DisplayApikeySettingsListRow.ApikeyssettingListRowId(Model.Id)"
+           hx-swap="outerHTML">
+            @localizer["Edit"]
+    </a></td>
+</tr>

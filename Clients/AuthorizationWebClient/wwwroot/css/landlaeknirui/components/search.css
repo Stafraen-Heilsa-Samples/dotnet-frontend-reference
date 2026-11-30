@@ -1,0 +1,40 @@
+input[type="search"] {
+    margin: 0;
+    font-family: inherit;
+
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    position: relative;
+    width: 100%;
+    border-radius: 4px;
+    background: #fff;
+    border-color: #abcdf5;
+    color: #1f2d53;
+    border-width: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-style: solid;
+    outline: 0;
+    transition: border-color .15s ease;
+
+    font-weight: 300;
+    padding: .6em 1em;
+}
+
+input[type="search"]:focus {
+    border-color: #1f2d53;
+}
+
+input[type="search"]:hover {
+    border-color: #2752a0;
+}
+
+input[type="search"]:focus:hover {
+    border-color: #abcdf5;
+}
+
+input[type="search"]::placeholder {
+    color: #506597;
+}

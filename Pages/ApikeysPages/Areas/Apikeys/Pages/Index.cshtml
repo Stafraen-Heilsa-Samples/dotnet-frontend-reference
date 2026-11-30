@@ -1,0 +1,39 @@
+@page
+@using Directorate.Health
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Index = Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.Index
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.Index
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["Apikeys"];
+}
+<style>
+    #search-results {
+        margin-top: .2em;
+    }
+    .htmx-indicator{
+        margin-left: .2em;
+    }
+</style>
+
+<input spellcheck="true"
+       class="search"
+       type="search"
+       name="query"
+       placeholder="@localizer["Begin typing to search..."]"
+       hx-post
+       hx-page="@nameof(Index)"
+       hx-page-handler="@Name.PageHandler(nameof(Index.OnPostSearchAsync))"
+       hx-trigger="keyup changed delay:500ms, search"
+       hx-target="#search-results"
+       hx-swap="innerHTML"
+       hx-indicator=".htmx-indicator"></input>
+
+    <div class="htmx-indicator">
+        <loading-dots small></loading-dots>
+    </div>
+
+<div id="search-results">
+    @await Html.PartialAsync(Partials.Apikeys.Index.ApikeysList)
+</div>

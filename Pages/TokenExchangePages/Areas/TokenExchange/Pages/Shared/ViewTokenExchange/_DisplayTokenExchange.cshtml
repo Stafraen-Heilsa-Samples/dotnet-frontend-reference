@@ -1,0 +1,197 @@
+@using Directorate.Health
+@using Directorate.Health.Authorization.Contracts.Authorization.Tokens
+@using Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.PageModels.SelectedTokenExchangeModel
+@inject IDateDisplayTransformer dateDisplayTransformer
+@inject IViewLocalizer localizer
+<section id="view-tokenexchange-section">
+    <table class="tokenexchange-selected-details">
+        <tr>
+            <td>@localizer["Name"]</td>
+            <td>@Model.Selected.Name</td>
+        </tr>
+        <tr>
+            <td>@localizer["Type"]</td>
+            <td>@Model.Selected.ExchangeType</td>
+        </tr>
+        <tr>
+            <td>@localizer["Description"]</td>
+            <td>@Model.Selected.Description</td>
+        </tr>
+        <tr>
+            <td>@localizer["Is Enabled"]</td>
+            <td>
+                @if (Model.Selected.Enabled)
+                {
+                    <i class="yes">@localizer["Yes"]</i>
+                }
+                else
+                {
+                    <i class="no">@localizer["No"]</i>
+                }
+            </td>
+        </tr>
+
+        <tr>
+            <td>@localizer["Created"]</td>
+            <td>
+                <span>@dateDisplayTransformer.Date(Model.Selected.Created)</span> @localizer["by"]
+                <span>@Model.Selected.CreatedBy</span>
+            </td>
+        </tr>
+
+        @if (Model.Selected.Updated != null)
+        {
+            <tr>
+                <td>@localizer["Updated"]</td>
+                <td>
+                    <span>@dateDisplayTransformer.Date(Model.Selected.Updated.Value)</span> @localizer["by"]
+                    <span>@Model.Selected.UpdatedBy</span>
+                </td>
+            </tr>
+        }
+    </table>
+    @if (Model.Selected.ExchangeType == TokenExchangeType.JWKS)
+    {
+        <h3>@localizer["JWKS Configuration"]</h3>
+        <table style="width: 100%">
+            <tr>
+                <td>@localizer["Jwks url"]</td>
+                <td>@Model.Selected.JwksUrl</td>
+            </tr>
+            <tr>
+                <td>@localizer["Jwks cache time"]</td>
+                <td>@if (Model.Selected.JwksRetentionHours == null || Model.Selected.JwksRetentionHours <= 0)
+                    {
+                        <i>@localizer["Not specified, default of 72 hours is assumed"]</i>
+                    }
+                    else
+                    {
+                        @(Model.Selected.JwksRetentionHours) @localizer["hours"]
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td>@localizer["Jwks issuer"]</td>
+                <td>@if (string.IsNullOrWhiteSpace(Model.Selected.JwtIssuer))
+                    {
+                        <i>@localizer["Issuer verification is disabled"]</i>
+                    }
+                    else
+                    {
+                        @Model.Selected.JwtIssuer
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td>@localizer["Jwks audience"]</td>
+                <td>@if (string.IsNullOrWhiteSpace(Model.Selected.JwtAudience))
+                    {
+                        <i>@localizer["Audience verification is disabled"]</i>
+                    }
+                    else
+                    {
+                        @Model.Selected.JwtAudience
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td>@localizer["Jwks national-id claim name"]</td>
+                <td>
+                    @if (string.IsNullOrWhiteSpace(Model.Selected.JwtNationalIdClaimName))
+                    {
+                        <i>@localizer["No override specified, default claim name is used"] (claim: "nationalId")</i>
+                    }
+                    else
+                    {
+                        @Model.Selected.JwtNationalIdClaimName
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td>@localizer["Patient NationalId claim name"]</td>
+                <td>
+                    @if (string.IsNullOrWhiteSpace(Model.Selected.JwtPatientNationalIdClaimName))
+                    {
+                        <i>@localizer["No override specified, default claim name is used"] (claim: "patientNationalId")</i>
+                    }
+                    else
+                    {
+                        @Model.Selected.JwtPatientNationalIdClaimName
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td>@localizer["UI Language claim name"]</td>
+                <td>
+                    @if (string.IsNullOrWhiteSpace(Model.Selected.JwtUiLanguageClaimName))
+                    {
+                        <i>@localizer["No override specified, default claim name is used"] (claim: "uiLanguage")</i>
+                    }
+                    else
+                    {
+                        @Model.Selected.JwtUiLanguageClaimName
+                    }
+                </td>
+            </tr>
+        </table>
+    }
+
+    <h3>@localizer["Application Access"]</h3>
+    <table>
+        @if (Model.Selected.Applications is { Length: > 0 })
+        {
+            <tr>
+                <th>@localizer["Application"]</th>
+                <th>@localizer["Description"]</th>
+            </tr>
+            foreach (var app in Model.Selected.Applications)
+            {
+                @await Html.PartialAsync(Partials.TokenExchange.ViewTokenExchange.DisplayTokenExchangeApplicationListRow, app)
+            }
+        }
+        else
+        {
+            <tr><td>@localizer["No application access assigned"]</td></tr>
+        }
+    </table>
+
+    <div class="btn-section">
+        @if (Model.Selected.ExchangeType == TokenExchangeType.JWKS)
+        {
+            <button
+                hx-post
+                hx-page="@nameof(ViewTokenExchange)"
+                hx-page-handler="@Name.PageHandler(nameof(ViewTokenExchange.OnPostRefreshJwksCacheAsync))"
+                hx-vals='{"tokenExchangeId": "@Model.Selected.Id"}'
+                hx-target="@HxTargets.TokenExchange.ViewTokenExchange.DisplayTokenExchange.ViewTokenexchangeSectionId"
+                hx-swap="outerHTML"
+                hx-confirm="@localizer["Are you sure you want to refresh the JWKS cache for this token exchange?"]"
+                class="btn btn-ghost">
+                @localizer["Refresh JWKS Cache"]
+            </button>
+        }
+        <button
+            hx-get
+            hx-page="@nameof(ViewTokenExchange)"
+            hx-page-handler="@Name.PageHandler(nameof(ViewTokenExchange.OnGetEditTokenExchangeAsync))"
+            hx-vals='{"TokenExchangeId": "@Model.Selected.Id"}'
+            hx-target="@HxTargets.TokenExchange.ViewTokenExchange.DisplayTokenExchange.ViewTokenexchangeSectionId"
+            hx-swap="outerHTML"
+            class="btn">
+            @localizer["Modify..."]
+        </button>
+        <button
+            hx-delete
+            hx-page="@nameof(ViewTokenExchange)"
+            hx-page-handler="@Name.PageHandler(nameof(ViewTokenExchange.OnDeleteTokenExchangeAsync))"
+            hx-vals='{"tokenExchangeId": "@Model.Selected.Id"}'
+            hx-confirm="@localizer["Are you sure you want to permanently delete this token exchange? This action cannot be undone."]"
+            class="btn btn-destructive">
+            @localizer["Delete token exchange"]
+        </button>
+    </div>
+</section>

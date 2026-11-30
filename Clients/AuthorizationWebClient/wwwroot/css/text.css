@@ -1,0 +1,20 @@
+/*
+    Show icons before on/off true/false, yes/no type of fields
+*/
+.true::before, .yes::before {
+    content: '✅';
+    font-style: normal;
+    padding-right: .2em;
+    font-size: .8em; /*The icon is a bit too large, scale it down a bit*/
+}
+
+.false::before, .no::before {
+    content: '❌';
+    font-style: normal;
+    padding-right: .2em;
+    font-size: .8em; /*The icon is a bit too large, scale it down a bit*/
+}
+
+.txt-small {
+    font-size: .7em;
+}

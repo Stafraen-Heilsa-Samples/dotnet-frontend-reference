@@ -1,0 +1,40 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Library.AspRclExtensions
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.Authorization.Contracts.Authorization.Roles.Role
+@inject IViewLocalizer localizer
+<tr id="role-list-row-@Model.Id">
+    @using (Html.BeginCollectionItem(@Model.Id > 0 ? "editRoles" : "newRoles"))
+    {
+        <input type="hidden" asp-for="@Model.Id">
+        <td>@(Model.Id > 0 ? Model.Id : "-")</td>
+        <td><input asp-for="@Model.Name"></td>
+        <td>@Html.EditorFor(m=> m.Enabled)</td>
+        <td><input asp-for="@Model.Description"></td>
+        <td class="td-fit">
+            @if (Model.Id > 0)
+            {
+                <a href="#"
+                   class="btn btn-small btn-destructive btn-ghost"
+                   hx-get
+                   hx-page="@nameof(Roles)"
+                   hx-page-handler="@Name.PageHandler(nameof(Roles.OnGetDisplayRoleAsync))"
+                   hx-vals='{"RoleId": "@Model.Id"}'
+                   hx-target="@HxTargets.Authorization.Roles.EditRolesListRow.RoleListRowId(Model.Id)"
+                   hx-swap="outerHTML">
+                    @localizer["Cancel"]
+                </a>
+            }
+            else
+            {
+                <a href="#"
+                   class="btn btn-small btn-destructive btn-ghost"
+                   onclick="removeUnsavedTableRow(this);">@localizer["Remove"]</a>
+            }
+        </td>
+    }
+</tr>

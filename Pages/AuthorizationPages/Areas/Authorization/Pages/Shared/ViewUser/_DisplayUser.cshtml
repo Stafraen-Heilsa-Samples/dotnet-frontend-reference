@@ -1,0 +1,102 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.PageModels.Users.SelectedUserModel
+@inject IDateDisplayTransformer dateDisplayTransformer
+@inject IViewLocalizer localizer
+<section id="view-user-section">
+<table class="users-selected-user-details">
+    <tr>
+        <td colspan="2">
+            <h2>@Model.SelectedUser.FullName</h2>
+        </td>
+    </tr>
+    <tr>
+        <td>@localizer["National Id"]</td>
+        <td>@Model.SelectedUser.NationalId</td>
+    </tr>
+    <tr>
+        <td>@localizer["Email"]</td>
+        <td>@Model.SelectedUser.Email</td>
+    </tr>
+    <tr>
+        <td>@localizer["Is Enabled"]</td>
+        <td>
+            @if (Model.SelectedUser.Enabled)
+            {
+                <i class="yes">@localizer["Yes"]</i>
+            }
+            else
+            {
+                <i class="no">@localizer["No"]</i>
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <td>@localizer["Created"]</td>
+        <td>
+            <span>@dateDisplayTransformer.Date(Model.SelectedUser.Created)</span> @localizer["by"]
+            <span>@Model.SelectedUser.CreatedBy</span>
+        </td>
+    </tr>
+
+    @if (Model.SelectedUser.Updated != null)
+    {
+        <tr>
+            <td>@localizer["Updated"]</td>
+            <td>
+                <span>@dateDisplayTransformer.Date(Model.SelectedUser.Updated.Value)</span> @localizer["by"]
+                <span>@Model.SelectedUser.UpdatedBy</span>
+            </td>
+        </tr>
+    }
+</table>
+
+<h3>@localizer["Access Roles"]</h3>
+<table>
+    @if (Model.SelectedUser.Roles is { Length: > 0 })
+    {
+        <tr>
+            <th>@localizer["Role"]</th>
+            <th>@localizer["Application"]</th>
+            <th>@localizer["Institution"]</th>
+            <th>@localizer["Valid from"]</th>
+            <th>@localizer["Valid to"]</th>
+            <th>@localizer["Enabled"]</th>
+        </tr>
+        foreach (var role in Model.SelectedUser.Roles)
+        {
+            @await Html.PartialAsync(Partials.Authorization.ViewUser.DisplayUserRolesListRow, role)
+        }
+    }
+    else
+    {
+        <tr><td>@localizer["No access roles assigned"]</td></tr>
+    }
+</table>
+
+    <div class="btn-section">
+        <button
+            hx-get
+            hx-page="@nameof(ViewUser)"
+            hx-page-handler="@Name.PageHandler(nameof(ViewUser.OnGetEditUserAsync))"
+            hx-vals='{"UserId": "@Model.SelectedUser.Id"}'
+            hx-target="@HxTargets.Authorization.ViewUser.DisplayUser.ViewUserSectionId"
+            hx-swap="outerHTML"
+            class="btn">
+            @localizer["Modify user..."]
+        </button>
+        <button
+            hx-delete
+            hx-page="@nameof(ViewUser)"
+            hx-page-handler="@Name.PageHandler(nameof(ViewUser.OnDeleteUserAsync))"
+            hx-vals='{"userId": "@Model.SelectedUser.Id"}'
+            hx-confirm="@localizer["Are you sure you want to permanently delete this user? This action cannot be undone."]"
+            class="btn btn-destructive">
+            @localizer["Delete user"]
+        </button>
+    </div>
+</section>

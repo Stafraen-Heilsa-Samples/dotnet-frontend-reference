@@ -1,0 +1,10 @@
+@page
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.ViewApikeyScopes
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["Apikey Scopes"];
+}
+
+@await Html.PartialAsync(Partials.Apikeys.ViewApikeyScopes.ApikeyScopesList)

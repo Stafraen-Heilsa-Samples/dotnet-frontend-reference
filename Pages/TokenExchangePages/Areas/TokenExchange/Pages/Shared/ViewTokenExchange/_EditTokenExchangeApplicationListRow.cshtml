@@ -1,0 +1,21 @@
+@using Library.AspRclExtensions
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.Authorization.Contracts.Authorization.Applications.Application
+@inject IViewLocalizer localizer
+<tr class="@(ViewData.ContainsKey("IsNewRow") ? "unsaved-row" : "")">
+    @using (Html.BeginCollectionItem("applications"))
+    {
+        <td>
+            <select asp-for="@Model.Id"
+                    asp-items="@ViewBag.AllApplications"
+                    required>
+                <option value="">@localizer["Select application..."]</option>
+            </select>
+        </td>
+        <td class="td-fit">
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               onclick="removeUnsavedTableRow(this);">@localizer["Remove"]</a>
+        </td>
+    }
+</tr>

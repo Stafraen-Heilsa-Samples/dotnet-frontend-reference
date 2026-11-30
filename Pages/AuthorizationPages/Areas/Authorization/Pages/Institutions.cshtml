@@ -1,0 +1,10 @@
+@page
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages.Institutions
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["Institutions"];
+}
+
+@await Html.PartialAsync(Partials.Authorization.Institutions.InstitutionsList, model:Model)

@@ -1,0 +1,12 @@
+## See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+## The following team is assigned to every PR
+
+# Global rule:
+* @Stafraen-Heilsa/your-team
+
+# Kubernetes and Argo CD
+/.kube/** @your-github-handle @Stafraen-Heilsa/your-team
+
+# Github workflows
+/.github/** @your-github-handle @Stafraen-Heilsa/your-team

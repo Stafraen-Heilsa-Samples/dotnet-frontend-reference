@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <AssemblyName>Directorate.Health.AuthorizationUI.DependencyInjection</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.DependencyInjection</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+          <PackageReference Include="Directorate.Health.Library.AspRlc.VersionEndpoint" Version="2026.9.22.1829" />
+          <PackageReference Include="Directorate.Health.Library.IslandIsAuthentication" Version="2026.9.22.1829" />
+          <PackageReference Include="Directorate.Health.Library.Prometheus" Version="2026.10.26.1236" />
+          <PackageReference Include="Digital.Health.Library.DependencyInjection" Version="2026.9.22.1828" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Core\Configuration\Configuration.csproj" />
+      <ProjectReference Include="..\..\Pages\PagesShared\PagesShared.csproj" />
+    </ItemGroup>
+
+</Project>

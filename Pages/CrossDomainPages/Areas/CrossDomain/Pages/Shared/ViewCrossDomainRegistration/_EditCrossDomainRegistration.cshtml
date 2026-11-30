@@ -1,0 +1,45 @@
+@using Directorate.Health
+@using Directorate.Health.Authorization.Contracts.Responses.Authorization
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.PageModels
+@using Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Index = Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages.Index
+@model Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.PageModels.SelectedCrossDomainRegistrationModel
+@inject IViewLocalizer localizer
+@{
+    var isCreatingNew = Model.Action == ModelAction.Create;
+    ViewBag.Title = isCreatingNew ? @localizer["New cross-domain registration"] : @localizer["Edit cross-domain registration"];
+}
+<style>
+    .txt-small {
+        display: block;
+        padding: .3rem 0;
+    }
+    .jwt-audience-warning {
+        margin: 1em 0;
+    }
+</style>
+@if (isCreatingNew)
+{
+    <form
+        hx-post
+        hx-page="@nameof(ViewCrossDomainRegistration)"
+        hx-page-handler="@Name.PageHandler(nameof(ViewCrossDomainRegistration.OnPostCreateRegistrationAsync))"
+        hx-target="@HxTargets.This"
+        hx-swap="outerHTML">
+        @await Html.PartialAsync("_EditCrossDomainRegistrationFields", Model)
+    </form>
+}
+else
+{
+    <form
+        hx-put
+        hx-page="@nameof(ViewCrossDomainRegistration)"
+        hx-page-handler="@Name.PageHandler(nameof(ViewCrossDomainRegistration.OnPutUpdateRegistrationAsync))"
+        hx-target="@HxTargets.This"
+        hx-swap="outerHTML">
+        @await Html.PartialAsync("_EditCrossDomainRegistrationFields", Model)
+    </form>
+}

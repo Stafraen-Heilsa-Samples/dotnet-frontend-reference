@@ -1,0 +1,136 @@
+@using Directorate.Health
+@using Directorate.Health.Authorization.Contracts.Responses.Authorization
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.PageModels
+@using Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Index = Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages.Index
+@model Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.PageModels.SelectedCrossDomainRegistrationModel
+@inject IViewLocalizer localizer
+@{
+    var isCreatingNew = Model.Action == ModelAction.Create;
+    var redirectModes = new SelectList(new[]
+    {
+        new { Value = (int)RedirectMode.Redirect, Text = "Redirect" },
+        new { Value = (int)RedirectMode.NewWindow, Text = "New Window" },
+    }, "Value", "Text", (int)Model.Selected.RedirectMode);
+}
+    <table class="tokenexchange-selected-details">
+        @if (isCreatingNew && Model.AllTokenExchanges != null)
+        {
+            <tr>
+                <td><label class="control-label">@localizer["TokenExchange (JWKS only)"]</label></td>
+                <td>
+                    <select asp-for="@Model.Selected.TokenExchangeId"
+                            asp-items="@Model.AllTokenExchanges"
+                            hx-get
+                            hx-page="@nameof(ViewCrossDomainRegistration)"
+                            hx-page-handler="@Name.PageHandler(nameof(ViewCrossDomainRegistration.OnGetCheckJwtAudienceAsync))"
+                            hx-trigger="change"
+                            hx-target="#jwt-audience-warning-area"
+                            hx-swap="innerHTML">
+                        <option value="">@localizer["-- Select --"]</option>
+                    </select>
+                </td>
+            </tr>
+        }
+        else if (!isCreatingNew)
+        {
+            <tr>
+                <td>@localizer["TokenExchange"]</td>
+                <td>@Model.Selected.TokenExchangeName (ID: @Model.Selected.TokenExchangeId)</td>
+            </tr>
+        }
+        <tr>
+            <td><label asp-for="@Model.Selected.ApplicationId" class="control-label">@localizer["ApplicationId"]</label></td>
+            <td><input asp-for="@Model.Selected.ApplicationId" maxlength="250"></td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.RedirectUri" class="control-label">@localizer["RedirectUri"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.RedirectUri" maxlength="500" type="url">
+                <span class="txt-small">@localizer["Must be an HTTPS URI"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td><label class="control-label">@localizer["Redirect Mode"]</label></td>
+            <td>
+                <select asp-for="@Model.Selected.RedirectMode" asp-items="@redirectModes">
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.CodeTtlSeconds" class="control-label">@localizer["Code TTL (seconds)"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.CodeTtlSeconds" type="number" min="10" max="300" step="1">
+                <span class="txt-small">@localizer["Range: 10-300 seconds. Default: 60"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.ClockSkewSeconds" class="control-label">@localizer["Clock Skew (seconds)"]</label></td>
+            <td>
+                <input asp-for="@Model.Selected.ClockSkewSeconds" type="number" min="0" max="300" step="1">
+                <span class="txt-small">@localizer["Range: 0-300 seconds. Default: 120"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(m => m.Selected.Enabled)</td>
+            <td>@Html.EditorFor(m => m.Selected.Enabled)</td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.Selected.Description" class="control-label">@localizer["Description"]</label></td>
+            <td><textarea asp-for="@Model.Selected.Description" maxlength="500"></textarea></td>
+        </tr>
+
+        @if (!isCreatingNew)
+        {
+            <tr>
+                <td><label class="control-label">@localizer["Created by"]</label></td>
+                <td>
+                    @if (Model.Selected.CreatedBy != null)
+                    {
+                        @Model.Selected.CreatedBy
+                    }
+                    else
+                    {
+                        <i>@localizer["Unknown"]</i>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+
+    <div id="jwt-audience-warning-area" class="jwt-audience-warning">
+        @if (!isCreatingNew && string.IsNullOrEmpty(Model.SelectedTokenExchangeJwtAudience))
+        {
+            @await Html.PartialAsync("_NotificationBanner",
+                new NotificationBannerModel(
+                    localizer["Warning: The selected TokenExchange does not have a JwtAudience configured. Cross-domain SSO requires JwtAudience for secure token validation."],
+                    severity: BannerSeverity.Warning))
+        }
+    </div>
+
+    <div class="btn-section">
+        <input type="hidden" asp-for="@Model.Selected.Id">
+        @if (!isCreatingNew)
+        {
+            <input type="hidden" asp-for="@Model.Selected.TokenExchangeId">
+        }
+        <input type="hidden" asp-for="@Model.Action">
+
+        @if (!isCreatingNew)
+        {
+            <a class="btn btn-ghost"
+               asp-page="@nameof(ViewCrossDomainRegistration)"
+               asp-route-registrationid="@Model.Selected.Id">@localizer["Cancel"]</a>
+        }
+        else
+        {
+            <a class="btn btn-ghost"
+               asp-page="@nameof(Index)">@localizer["Cancel"]</a>
+        }
+
+        <button class="btn btn-destructive"
+                type="submit">@localizer["Save changes"]</button>
+    </div>

@@ -1,0 +1,51 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Index = Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages.Index
+@model Directorate.Health.Authorization.Contracts.Authorization.Tokens.TokenExchange
+@inject IViewLocalizer localizer
+<tr id="tokenexchange-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>
+        @Model.Name
+    </td>
+    <td>
+        @Model.ExchangeType
+    </td>
+    <td>
+        @Model.Description
+    </td>
+    <td>
+        @if (Model.Enabled)
+        {
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               hx-patch
+               hx-page="@nameof(Index)"
+               hx-page-handler="@Name.PageHandler(nameof(Index.OnPatchDisableTokenExchangeAsync))"
+               hx-vals='{"TokenExchangeId": "@Model.Id"}'
+               hx-target="@HxTargets.TokenExchange.Index.TokenExchangesListRow.TokenexchangeListRowId(Model.Id)"
+               hx-swap="outerHTML"
+            >@localizer["Disable"]</a>
+        }
+        else
+        {
+            <a href="#"
+               class="btn btn-small btn-ghost"
+               hx-patch
+               hx-page="@nameof(Index)"
+               hx-page-handler="@Name.PageHandler(nameof(Index.OnPatchEnableTokenExchangeAsync))"
+               hx-vals='{"TokenExchangeId": "@Model.Id"}'
+               hx-target="@HxTargets.TokenExchange.Index.TokenExchangesListRow.TokenexchangeListRowId(Model.Id)"
+               hx-swap="outerHTML"
+            >@localizer["Enable"]</a>
+        }
+    </td>
+    <td>
+        <circle-button
+            ghost small
+            asp-page="@nameof(ViewTokenExchange)"
+            asp-route-tokenexchangeid="@Model.Id"
+        ></circle-button>
+    </td>
+</tr>

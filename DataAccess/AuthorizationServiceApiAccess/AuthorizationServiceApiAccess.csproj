@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <AssemblyName>Directorate.Health.AuthorizationUI.DataAccess.AuthorizationServiceApiAccess</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.DataAccess.AuthorizationServiceApiAccess</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Core\Configuration\Configuration.csproj" />
+      <ProjectReference Include="..\..\Core\Providers\Providers.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Directorate.Health.Authorization.Service.Contracts" Version="2026.11.27.929" />
+      <PackageReference Include="Directorate.Health.Library.AspMiddleware" Version="2026.10.28.1150" />
+      <PackageReference Include="Microsoft.Kiota.Abstractions" Version="2.2.0" />
+      <PackageReference Include="Directorate.Health.Library.HttpExtensions" Version="2026.9.22.1829" />
+      <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
+        <PackageReference Include="Directorate.Health.Library.HealthChecks" Version="2026.9.22.1828" />
+    </ItemGroup>
+
+</Project>

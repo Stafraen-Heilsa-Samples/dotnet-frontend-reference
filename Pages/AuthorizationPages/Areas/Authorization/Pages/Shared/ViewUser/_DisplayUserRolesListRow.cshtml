@@ -1,0 +1,22 @@
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.Authorization.Contracts.Authorization.Roles.UserRole
+@inject IDateDisplayTransformer dateDisplayTransformer
+@inject IViewLocalizer localizer
+<tr id="apikeys-scope-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>@Model.RoleName</td>
+    <td>@Model.ApplicationName</td>
+    <td>@Model.InstitutionName</td>
+    <td>@dateDisplayTransformer.LongDate(Model.ValidFrom)</td>
+    <td>@dateDisplayTransformer.LongDate(Model.ValidTo)</td>
+    <td>@if (Model.Enabled.GetValueOrDefault())
+        {
+            <i class="yes">@localizer["Enabled"]</i>
+        }
+        else
+        {
+            <i class="no">@localizer["Disabled"]</i>
+        }
+    </td>
+    <td></td>
+</tr>

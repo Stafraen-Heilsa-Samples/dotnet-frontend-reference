@@ -1,0 +1,12 @@
+@page
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient.Pages.Index
+@inject IViewLocalizer localizer
+
+@{
+    ViewBag.Title = localizer["Front page"];
+}
+
+<div>
+    <h1>@localizer["Welcome to the front page"]</h1>
+</div>

@@ -1,0 +1,67 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.PageModels.Events
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.ViewApikeyScopes
+@inject IViewLocalizer localizer
+<style>
+    table#apikeyscopes-list tr.enabled-False {
+        text-decoration-line: line-through;
+    }
+</style>
+
+<script>
+    document.body.addEventListener("@HxTriggerAfterSwapEvents.ViewApikeyScopes.EnterEditMode", function(evt){
+        document.querySelector("#edit-mode-buttons").style.visibility = 'visible';
+    })
+</script>
+
+<form
+    hx-put
+    hx-page="@nameof(ViewApikeyScopes)"
+    hx-page-handler="@Name.PageHandler(nameof(ViewApikeyScopes.OnPutUpdateScopesAsync))"
+    hx-target="@HxTargets.This"
+    hx-swap="outerHTML">
+
+    <table id="apikeyscopes-list">
+        <tr>
+            <th>@localizer["ID"]</th>
+            <th>@localizer["Name"]</th>
+            <th>@localizer["Enabled"]</th>
+            <th>@localizer["Description"]</th>
+            <th></th>
+        </tr>
+        @if (Model.Scopes is { Length: > 0 })
+        {
+            @foreach (var apikey in @Model.Scopes)
+            {
+                @await Html.PartialAsync(Partials.Apikeys.ViewApikeyScopes.DisplayApikeyScopesListRow, model: @apikey)
+            }
+        }
+
+        <tr id="apikeyscopes-scope-add-new">
+            <td></td>
+            <td colspan="4">
+                <a href="#"
+                   class="btn btn-small btn-ghost"
+                   hx-get
+                   hx-page="@nameof(ViewApikeyScopes)"
+                   hx-page-handler="@Name.PageHandler(nameof(ViewApikeyScopes.OnGetCreateScopeAsync))"
+                   hx-target="@HxTargets.Apikeys.ViewApikeyScopes.ApikeyScopesList.ApikeyscopesScopeAddNewId"
+                   hx-swap="beforebegin">
+                    @localizer["New scope"]
+                </a>
+            </td>
+        </tr>
+    </table>
+    <div class="btn-section" id="edit-mode-buttons" style="visibility: hidden">
+        <a class="btn btn-ghost"
+           asp-page="@nameof(ViewApikeyScopes)">@localizer["Cancel"]</a>
+
+        <button class="btn btn-destructive"
+                type="submit">@localizer["Save changes"]</button>
+    </div>
+</form>

@@ -1,0 +1,49 @@
+.users-main {
+    display: flex;
+    flex-direction: row;
+    gap: 1.2rem;
+}
+
+/*
+    Section showing list of users
+*/
+.users-list {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.user-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    border-bottom: 1px solid lightgray;
+    padding: 1em .2em;
+    gap: .5em;
+}
+
+.user-card:first-child {
+    border-top: 1px solid lightgray;
+}
+
+.user-card-nationalid {
+}
+
+.user-card-name {
+    font-weight: 300;
+    text-wrap-mode: nowrap;
+}
+
+.user-card-actions{
+    font-size: .8em;
+    margin-right: .2em;
+    text-wrap-mode: nowrap;
+}
+/*
+Section showing user details
+*/
+.users-selected-user-details {
+    display: flex;
+    flex-direction: column;
+}

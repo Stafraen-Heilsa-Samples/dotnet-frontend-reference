@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+    <PropertyGroup>
+        <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+        <AssemblyName>Directorate.Health.AuthorizationUI.Pages.TokenExchange</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Pages.TokenExchange</RootNamespace>
+        <!-- Critical to have static assets included in the final website -->
+        <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <PackageReference Include="Directorate.Health.Authorization.Service.Contracts" Version="2026.11.27.929" />
+        <PackageReference Include="Directorate.Health.Library.AspRclExtensions" Version="2026.9.22.1827" />
+        <PackageReference Include="directorate.health.library.asprclsourcegenerators" Version="2026.9.22.1827" />
+        <PackageReference Include="Directorate.Health.Library.LandlaeknirUi" Version="2026.9.22.1829" />
+        <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+        <PackageReference Include="Htmx" Version="1.13.0" />
+        <PackageReference Include="Htmx.TagHelpers" Version="1.13.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Resources\" />
+        <Folder Include="wwwroot\img\" />
+        <Folder Include="wwwroot\lib\" />
+    </ItemGroup>
+
+    <ItemGroup>
+
+        <ProjectReference Include="..\..\Core\Providers\Providers.csproj" />
+        <ProjectReference Include="..\..\Managers\AuthManager\AuthManager.csproj" />
+        <ProjectReference Include="..\PagesShared\PagesShared.csproj" />
+    </ItemGroup>
+
+</Project>

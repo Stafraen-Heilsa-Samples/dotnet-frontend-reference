@@ -1,0 +1,11 @@
+@page
+
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages.Index
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["Token Exchange"];
+}
+
+@await Html.PartialAsync(Partials.TokenExchange.Index.TokenExchangesList, model:Model)

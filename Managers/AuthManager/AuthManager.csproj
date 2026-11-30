@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <AssemblyName>Directorate.Health.AuthorizationUI.Managers.AuthManager</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Managers.AuthManager</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Core\Configuration\Configuration.csproj" />
+        <ProjectReference Include="..\..\DataAccess\AuthorizationServiceApiAccess\AuthorizationServiceApiAccess.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Directorate.Health.Authorization.Service.Contracts" Version="2026.11.27.929" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    </ItemGroup>
+
+</Project>

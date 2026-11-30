@@ -1,0 +1,57 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.LandlaeknirUi.TagHelpers.Buttons
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using Index = Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages.Index
+@model Directorate.Health.Authorization.Contracts.Authorization.Users.User
+@inject IViewLocalizer localizer
+<tr id="users-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td class="user-card-nationalid">
+        @Model.NationalId
+    </td>
+    <td class="user-card-name">
+        @Model.FullName
+    </td>
+    <td>
+        @if (!string.IsNullOrWhiteSpace(Model.Email))
+        {
+            <a href="#" onclick="copyValueToClipboard('@Model.Email');"><i class="fa-solid fa-envelope"></i></a>
+        }
+    </td>
+    <td>
+        @if (Model.Enabled)
+        {
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               hx-patch
+               hx-page="@nameof(Users)"
+               hx-page-handler="@Name.PageHandler(nameof(Users.OnPatchDisableUserAsync))"
+               hx-vals='{"UserId": "@Model.Id"}'
+               hx-target="@HxTargets.Authorization.Users.UsersListRow.UsersListRowId(Model.Id)"
+               hx-swap="outerHTML"
+               >@localizer["Disable"]</a>
+        }
+        else
+        {
+            <a href="#"
+               class="btn btn-small btn-ghost"
+               hx-patch
+               hx-page="@nameof(Users)"
+               hx-page-handler="@Name.PageHandler(nameof(Users.OnPatchReEnableUserAsync))"
+               hx-vals='{"UserId": "@Model.Id"}'
+               hx-target="@HxTargets.Authorization.Users.UsersListRow.UsersListRowId(Model.Id)"
+               hx-swap="outerHTML"
+            >@localizer["Enable"]</a>
+        }
+    </td>
+    <td class="user-card-view-action">
+        <circle-button
+            ghost small
+            asp-page="@nameof(ViewUser)"
+            asp-route-userid="@Model.Id"
+        ></circle-button>
+    </td>
+</tr>

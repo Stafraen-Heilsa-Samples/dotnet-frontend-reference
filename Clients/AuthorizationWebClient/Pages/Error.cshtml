@@ -1,0 +1,17 @@
+@page
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient.Pages.Error
+@inject IViewLocalizer localizer
+@{
+    ViewData["Title"] = localizer["Error"];
+}
+
+<h2 class="text-danger">@localizer["Error"]</h2>
+<h3 class="text-danger">@localizer["An error occurred while processing your request"]</h3>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}

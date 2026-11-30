@@ -1,0 +1,175 @@
+/* https://dev.to/link2twenty/future-of-css-select-styling-without-the-hacks-38c2 */
+select.select-language {
+    /* opt into customizing select */
+    &, &::picker(select) {
+        appearance: base-select;
+    }
+    border: 0;
+    border-radius: 0;
+    color: black;
+
+    /* removing open props normalize styles */
+    background: none;
+    padding: 0;
+
+    /* enable transitions in the drop down */
+    &::picker(select) {
+        transition:
+            opacity .2s ease,
+            transform .2s cubic-bezier(0,0,.3,1);,
+            display .2s allow-discrete,
+            overlay .2s allow-discrete;
+    }
+
+    &::picker-icon {
+        display: none;
+    }
+
+    /* set the off stage styles */
+    &:not(:open)::picker(select) {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    /* set the on stage styles */
+    &:open::picker(select) {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* transition the selected option changing */
+    selectedcontent > * {
+        opacity: 1;
+        color: black;
+        font-weight: 600;
+
+        & img {
+            max-width: 24px;
+            max-height: 24px;
+            border-radius: 500px;
+        }
+
+        & span.flag-txt {
+            font-size: 1.1em;
+            font-weight: 400;
+        }
+    }
+
+    /* customize the invoking button */
+    > button {
+        --_text: #000000;
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+
+        &:has(selectedcontent) {
+            align-items: start;
+            min-inline-size: 20ch;
+            flex-direction: column;
+        }
+
+        &.primary {
+            --_border: none;
+            --_ink-shadow: none;
+        }
+
+        > div {
+            inline-size: 100%;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            color: var(--_text);
+        }
+
+        & > small {
+            color: var(--_text);
+        }
+    }
+
+    &:open > button svg {
+        transform: rotate(.5turn);
+    }
+
+    /* reset some picker styles */
+    &::picker(select) {
+        border-radius: 0;
+        padding: .2em;
+        margin-block: 5px;
+
+        @media (forced-colors: none) {
+            border: none;
+        }
+    }
+
+    /* customize the picker contents */
+    > div {
+        scroll-behavior: smooth;
+
+        &.scrollable {
+            max-block-size: 20lh;
+            scrollbar-width: thin;
+        }
+
+        & label {
+            display: block;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: white;
+            font-size: 1em;
+            color: black;
+            font-weight: 600;
+            padding-block: 1em;
+            padding-inline: 1rem;
+        }
+
+        & option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-block: .2em;
+            padding-inline: .2em;
+            font-size: .8em;
+
+            cursor: pointer;
+            outline-offset: -1px;
+
+            &::checkmark {
+                font-weight: 800;
+            }
+
+            & img {
+                max-width: 16px;
+                max-height: 16px;
+                border-radius: 500px;
+            }
+
+            &:focus-visible {
+                outline-offset: -1px;
+            }
+
+            &:is(:hover) {
+                background: #506597;
+                color: white;
+            }
+
+            &:is(:checked) {
+                font-weight: 800;
+            }
+        }
+    }
+}
+
+/* utilities to aid in custom select children */
+.custom-option {
+    display: flex;
+    gap: .4em;
+    align-items: center;
+    justify-content: space-between;
+
+    .primary & {
+        display: grid;
+        gap: .4em;
+    }
+}

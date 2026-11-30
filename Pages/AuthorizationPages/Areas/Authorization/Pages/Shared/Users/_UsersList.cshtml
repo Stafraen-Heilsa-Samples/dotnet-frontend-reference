@@ -1,0 +1,27 @@
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages.Users
+@inject IViewLocalizer localizer
+<style>
+    table#users-list tr.enabled-False {
+        text-decoration-line: line-through;
+    }
+</style>
+
+<table id="users-list">
+    <tr>
+        <th>@localizer["National Id"]</th>
+        <th>@localizer["Full name"]</th>
+        <th></th>
+        <th></th>
+        <th></th>
+    </tr>
+
+    @if (Model.UserList is { Length: > 0 })
+    {
+        @foreach (var user in Model.UserList)
+        {
+            @await Html.PartialAsync(Partials.Authorization.Users.UsersListRow, model: @user)
+        }
+    }
+</table>

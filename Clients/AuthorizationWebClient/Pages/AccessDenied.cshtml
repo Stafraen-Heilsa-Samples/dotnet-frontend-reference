@@ -1,0 +1,14 @@
+@page
+@attribute [AllowAnonymous]
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient.Pages.AccessDenied
+@inject IViewLocalizer localizer
+
+@{
+    Layout = null;
+}
+
+<div>
+    <h1>@localizer["You do not have access to this application"]</h1>
+</div>

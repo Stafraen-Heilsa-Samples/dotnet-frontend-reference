@@ -1,0 +1,67 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.PageModels.Events
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.ViewApikeySettings
+@inject IViewLocalizer localizer
+<style>
+    table#apikeysettings-list tr.enabled-False {
+        text-decoration-line: line-through;
+    }
+</style>
+
+<script>
+    document.body.addEventListener("@HxTriggerAfterSwapEvents.ViewApikeySettings.EnterEditMode", function(evt){
+        document.querySelector("#edit-mode-buttons").style.visibility = 'visible';
+    })
+</script>
+
+<form
+    hx-put
+    hx-page="ViewApikeySettings"
+    hx-page-handler="UpdateSettings"
+    hx-target="@HxTargets.This"
+    hx-swap="outerHTML">
+
+    <table id="apikeysettings-list">
+        <tr>
+            <th>@localizer["ID"]</th>
+            <th>@localizer["Name"]</th>
+            <th>@localizer["Enabled"]</th>
+            <th>@localizer["Default Value"]</th>
+            <th>@localizer["Description"]</th>
+            <th></th>
+        </tr>
+        @if (Model.Settings is { Length: > 0 })
+        {
+            @foreach (var apikey in @Model.Settings)
+            {
+                @await Html.PartialAsync(Partials.Apikeys.ViewApikeySettings.DisplayApikeySettingsListRow, model: @apikey)
+            }
+        }
+
+        <tr id="apikeysettings-add-new">
+            <td></td>
+            <td colspan="5">
+                <a href="#"
+                   class="btn btn-small btn-ghost"
+                   hx-get
+                   hx-page="ViewApikeySettings"
+                   hx-page-handler="CreateSetting"
+                   hx-target="@HxTargets.Apikeys.ViewApikeySettings.ApikeySettingsList.ApikeysettingsAddNewId"
+                   hx-swap="beforebegin">
+                    @localizer["New setting"]
+                </a>
+            </td>
+        </tr>
+    </table>
+    <div class="btn-section" id="edit-mode-buttons" style="visibility: hidden">
+        <a class="btn btn-ghost"
+           asp-page="@nameof(ViewApikeySettings)">@localizer["Cancel"]</a>
+
+        <button class="btn btn-destructive"
+                type="submit">@localizer["Save changes"]</button>
+    </div>
+</form>

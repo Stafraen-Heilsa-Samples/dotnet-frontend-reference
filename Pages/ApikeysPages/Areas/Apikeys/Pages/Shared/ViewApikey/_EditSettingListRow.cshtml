@@ -1,0 +1,21 @@
+@using Library.AspRclExtensions
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.Authorization.Contracts.Apikeys.SettingInfo
+@inject IViewLocalizer localizer
+<tr>
+    @using (Html.BeginCollectionItem("apikeySettings"))
+    {
+        <td><select asp-for="@Model.Id"
+                    asp-items="@ViewBag.AllSettings">
+            </select>
+        </td>
+        <td>with value</td>
+        <td><input asp-for="@Model.Value" maxlength="250"></td>
+        <td class="td-fit">
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               onclick="removeUnsavedTableRow(this);">@localizer["Remove"]</a>
+        </td>
+    }
+</tr>

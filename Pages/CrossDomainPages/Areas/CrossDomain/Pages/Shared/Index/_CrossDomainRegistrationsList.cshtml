@@ -1,0 +1,25 @@
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages.Index
+@inject IViewLocalizer localizer
+<table id="crossdomain-list">
+    <tr>
+        <th>@localizer["ID"]</th>
+        <th>@localizer["TokenExchange"]</th>
+        <th>@localizer["ApplicationId"]</th>
+        <th>@localizer["RedirectUri"]</th>
+        <th>@localizer["Mode"]</th>
+        <th>@localizer["Enabled"]</th>
+        <th>@localizer["Created"]</th>
+        <th></th>
+        <th></th>
+    </tr>
+
+    @if (Model.RegistrationList is { Length: > 0 })
+    {
+        @foreach (var registration in Model.RegistrationList)
+        {
+            @await Html.PartialAsync(Partials.CrossDomain.Index.CrossDomainRegistrationsListRow, model: registration)
+        }
+    }
+</table>

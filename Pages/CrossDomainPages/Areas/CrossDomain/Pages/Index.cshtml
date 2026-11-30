@@ -1,0 +1,11 @@
+@page
+
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages.Index
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["Cross-Domain Registrations"];
+}
+
+@await Html.PartialAsync(Partials.CrossDomain.Index.CrossDomainRegistrationsList, model:Model)

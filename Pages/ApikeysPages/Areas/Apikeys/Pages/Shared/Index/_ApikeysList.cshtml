@@ -1,0 +1,23 @@
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.Index
+@inject IViewLocalizer localizer
+<style>
+    table#apikeys-list tr.enabled-False {
+        text-decoration-line: line-through;
+    }
+</style>
+
+<table id="apikeys-list">
+    <tr>
+        <th>@localizer["ID"]</th>
+        <th>@localizer["Apikey"]</th>
+        <th>@localizer["Expiry"]</th>
+        <th></th>
+        <th></th>
+    </tr>
+    @foreach (var apikey in @Model.TableApikeys)
+    {
+        @await Html.PartialAsync(Partials.Apikeys.Index.ApikeysListRow, model: @apikey)
+    }
+</table>

@@ -1,0 +1,67 @@
+/* Container to correctly space buttons on a single line underneath tables and controls */
+div.btn-section {
+    display: flex;
+    margin: 1em 0;
+    flex-direction: row;
+    gap: .8rem;
+    justify-content: flex-end;
+}
+
+/* Styles implementing button styles from the Directorate UI library */
+.btn, button {
+    background-color: #2752a0;
+    color: #fff;
+    box-shadow: none;
+    border-radius: .2rem;
+
+    outline: none;
+    cursor: pointer;
+    transition: box-shadow .25s, color .25s, background-color .25s, outline .25s;
+    align-items: center;
+    justify-content: center;
+
+    border: solid;
+    border-width: 0;
+    text-decoration: none;
+
+    font-size: .8rem;
+    font-weight: 800;
+    padding: .7rem 1.3rem;
+}
+
+.btn:hover {
+    background-color: #1f2d53;
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn-small {
+    padding: .3rem 1rem;
+    font-size: .7em;
+    border-radius: .3rem;
+    font-weight: 400;
+}
+
+.btn-destructive {
+    background-color: #c9435e;
+    color: #fff;
+}
+
+.btn-destructive:hover {
+    background-color: #1f2d53;
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: #2752a0;
+    box-shadow: inset 0 0 0 1px #2752a0;
+    border-radius: 4px;
+}
+
+.btn-ghost:hover {
+    background-color: #fff;
+    color: #1f2d53;
+    box-shadow: inset 0 0 0 1px #1f2d53, 0 4px 30px #5581c529;
+}

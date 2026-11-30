@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="View Apikey" xml:space="preserve">
+        <value>Skoða kerfislykil</value>
+    </data>
+    <data name="This key is in use by this system, disabling this key or removing access scopes may cause this website to stop functioning correctly." xml:space="preserve">
+        <value>Þessi kerfislykill er í notkun af þessu vefkerfi, breytingar á þessum lykli geta valdið því að þetta vefkerfi hætti að virka rétt.</value>
+    </data>
+    <data name="Warning" xml:space="preserve">
+        <value>Viðvörun</value>
+    </data>
+    <data name="Will be auto generated when key is saved" xml:space="preserve">
+        <value>Gildi lykilsins verður smíðað og gert aðgengilegt þegar upplýsingarnar eru vistaðar</value>
+    </data>
+    <data name="Apikey" xml:space="preserve">
+        <value>Kerfislykillinn</value>
+    </data>
+    <data name="Description" xml:space="preserve">
+        <value>Lýsing</value>
+    </data>
+    <data name="Enabled" xml:space="preserve">
+        <value>Virkur</value>
+    </data>
+    <data name="Expires" xml:space="preserve">
+        <value>Gildir til</value>
+    </data>
+    <data name="No Expiry" xml:space="preserve">
+        <value>Rennur ekki út</value>
+    </data>
+    <data name="Created" xml:space="preserve">
+        <value>Stofnaður</value>
+    </data>
+    <data name="Created by" xml:space="preserve">
+        <value>Stofnaður af</value>
+    </data>
+    <data name="Unknown" xml:space="preserve">
+        <value>Óþekkt</value>
+    </data>
+    <data name="Updated" xml:space="preserve">
+        <value>Uppfærður</value>
+    </data>
+    <data name="Updated by" xml:space="preserve">
+        <value>Uppfærður af</value>
+    </data>
+    <data name="Settings" xml:space="preserve">
+        <value>Stillingar</value>
+    </data>
+    <data name="Name" xml:space="preserve">
+        <value>Nafn</value>
+    </data>
+    <data name="Value" xml:space="preserve">
+        <value>Gildi</value>
+    </data>
+    <data name="No settings assigned" xml:space="preserve">
+        <value>Engar stillingar skráðar</value>
+    </data>
+    <data name="Scopes" xml:space="preserve">
+        <value>Heimildir</value>
+    </data>
+    <data name="No access scopes assigned" xml:space="preserve">
+        <value>Engar aðgangsheimildir skráðar</value>
+    </data>
+    <data name="Modify key..." xml:space="preserve">
+        <value>Breyta kerfislykli...</value>
+    </data>
+    <data name="Yes" xml:space="preserve">
+        <value>Já</value>
+    </data>
+    <data name="No" xml:space="preserve">
+        <value>Nei</value>
+    </data>
+    <data name="Grants access to" xml:space="preserve">
+        <value>Veitir aðgang að</value>
+    </data>
+    <data name="Not defined" xml:space="preserve">
+        <value>Ekki skilgreint</value>
+    </data>
+</root>

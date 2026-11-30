@@ -1,0 +1,56 @@
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using Index = Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.Index
+@inject IViewLocalizer localizer
+<nav id="sidebar" class="sidebar">
+    <div class="logo">
+        <a href="/"><img src="/img/el-logo.svg" alt="@localizer["The directorate of health logo"]"/></a>
+    </div>
+    <div class="separator"></div>
+    <ul>
+        <li><a asp-area="@Areas.Authorization" asp-page="@nameof(Index)"><i class="fa-regular fa-address-card"></i>@localizer["Authorizations"]</a>
+            <ul class="menu-sub">
+                <li><a asp-area="@Areas.Authorization" asp-page="@nameof(Users)">@localizer["Users"]</a></li>
+                <li><a asp-area="@Areas.Authorization" asp-page="@nameof(ViewUser)" asp-page-handler="@Name.PageHandler(nameof(ViewUser.OnGetCreateUserAsync))">@localizer["New user..."]</a></li>
+                <li><a asp-area="@Areas.Authorization" asp-page="@nameof(Roles)">@localizer["Roles"]</a></li>
+                <li><a asp-area="@Areas.Authorization" asp-page="@nameof(Applications)">@localizer["Applications"]</a></li>
+                <li><a asp-area="@Areas.Authorization" asp-page="@nameof(Institutions)">@localizer["Institutions"]</a></li>
+            </ul></li>
+        <li><a asp-area="@Areas.Apikeys" asp-page="Index"><i class="fa-solid fa-key"></i>@localizer["Apikeys"]</a>
+            <ul class="menu-sub">
+                <li><a asp-area="@Areas.Apikeys" asp-page="@nameof(Index)">@localizer["All keys"]</a></li>
+                <li><a asp-area="@Areas.Apikeys" asp-page="@nameof(ViewApikey)" asp-page-handler="@Name.PageHandler(nameof(ViewApikey.OnGetCreateApikeyAsync))">@localizer["New key..."]</a></li>
+                <li><a asp-area="@Areas.Apikeys" asp-page="@nameof(ViewApikeyScopes)">@localizer["Scopes"]</a></li>
+                <li><a asp-area="@Areas.Apikeys" asp-page="@nameof(ViewApikeySettings)">@localizer["Settings"]</a></li>
+            </ul>
+        </li>
+        <li><a asp-area="@Areas.TokenExchange" asp-page="Index"><i class="fa-solid fa-shuffle"></i>@localizer["Token Exchange"]</a>
+            <ul class="menu-sub">
+                <li><a asp-area="@Areas.TokenExchange" asp-page="@nameof(Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages.Index)">@localizer["All Exchanges"]</a></li>
+                <li><a asp-area="@Areas.TokenExchange" asp-page="@nameof(ViewTokenExchange)" asp-page-handler="@Name.PageHandler(nameof(ViewTokenExchange.OnGetCreateTokenExchangeAsync))">@localizer["New exchange..."]</a></li>
+            </ul>
+        </li>
+        <li><a asp-area="@Areas.CrossDomain" asp-page="Index"><i class="fa-solid fa-globe"></i>@localizer["Cross-Domain SSO"]</a>
+            <ul class="menu-sub">
+                <li><a asp-area="@Areas.CrossDomain" asp-page="@nameof(Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages.Index)">@localizer["All Registrations"]</a></li>
+                <li><a asp-area="@Areas.CrossDomain" asp-page="@nameof(ViewCrossDomainRegistration)" asp-page-handler="@Name.PageHandler(nameof(ViewCrossDomainRegistration.OnGetCreateRegistrationAsync))">@localizer["New registration..."]</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="user-actions">
+        <div class="user-actions-wrapper">
+            <a asp-area=""
+               asp-page="@nameof(Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient.Pages.Index)"
+               asp-page-handler="@Name.PageHandler(nameof(Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient.Pages.Index.OnGetLogoutAsync))">
+                <i class="fa-solid fa-arrow-right-from-bracket" style="margin-right: .3em;"></i>
+                @localizer["Signout"]
+            </a>
+        </div>
+    </div>
+</nav>

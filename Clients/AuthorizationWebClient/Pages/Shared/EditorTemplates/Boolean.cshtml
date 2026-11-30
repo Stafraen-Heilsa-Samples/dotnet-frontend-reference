@@ -1,0 +1,6 @@
+<!--
+    Template to display nullable boolean variables as checkboxes
+    https://stackoverflow.com/a/6861314/26773106
+-->
+@model bool?
+@Html.CheckBox("", Model.GetValueOrDefault())

@@ -1,0 +1,78 @@
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.Extensions.Options
+@using Index = Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient.Pages.Index
+@inject IViewLocalizer localizer
+@inject IOptions<RequestLocalizationOptions> localizationOptions
+@{
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}";
+    if (Context.Request.QueryString.HasValue)
+    {
+        returnUrl += Context.Request.QueryString;
+    }
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+}
+<link rel="stylesheet" href="/css/header.css" />
+<style>
+    header .title {
+        text-wrap-mode: nowrap;
+    }
+    header .language-selector{
+        align-content: end;
+        width: 100%;
+        text-align: right;
+    }
+    header .header-right-menu {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-self: end;
+        margin-left: auto;
+        column-gap: 1em;
+    }
+</style>
+<header>
+    <h3 class="title">@localizer["Authorizations"] - @ViewData["Title"]</h3>
+
+    <div class="header-right-menu">
+        <div style="flex:1"></div>
+        <div class="language-selector">
+            <form id="selectLanguage"
+                  method="post"
+                  class="form-horizontal"
+                  asp-area=""
+                  asp-page="@nameof(Index)"
+                  asp-page-handler="@Name.PageHandler(nameof(Index.OnPostSetLanguage))"
+                  asp-route-returnUrl="@returnUrl">
+                <select
+                    class="select-language"
+                    id="culture"
+                    name="culture"
+                    asp-for="@requestCulture!.RequestCulture.UICulture.Name"
+                    onchange="this.form.submit();">
+                    <button>
+                        <div>
+                            <selectedcontent></selectedcontent>
+                            <svg width="24" height="24" viewBox="0 0 24 24">
+                                <path fill="currentColor" d="m7 10l5 5l5-5z"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div>
+                        @foreach (var c in localizationOptions.Value.SupportedUICultures ?? [])
+                        {
+                            <option value="@c.Name">
+                                <div class="custom-option">
+                                    <img src="/img/flags/@(c.TwoLetterISOLanguageName).svg" width="32px" height="32px"></img>
+                                    <span class="flag-txt">@(c.TwoLetterISOLanguageName.ToUpperInvariant()) - @(c.DisplayName)</span>
+                                </div>
+                            </option>
+                        }
+                    </div>
+                </select>
+            </form>
+        </div>
+    </div>
+</header>

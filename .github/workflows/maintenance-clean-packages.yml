@@ -1,0 +1,34 @@
+#
+# Maintenance Workflow
+# Performs regular maintenance on the docker images that have been created
+# deletes old ones, removes versions no longer in use.
+# https://github.com/actions/delete-package-versions
+
+# Rules:
+# 1. Remove all untagged Docker containers, except the latest 5
+# 2. Remove all versions that have a suffix, i.e. "-rc2", like in 2024.11.13-rc1 that are older than 1 month, retain the newest.
+# 3. Remove all released cal-versions that are older than 6 months, but always retain the latest 3 even though they are older
+
+name: Housekeeping - Clear old packages and containers from registry
+run-name: Housekeeping - Clear old packages and containers from registry
+
+on:
+  # When a new deployment is created in any environment, perform cleanup.
+  deployment:
+  workflow_dispatch:
+
+permissions:
+  packages: write
+
+jobs:
+  docker-cleanup:
+    if: github.repository_owner == 'Stafraen-Heilsa'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete all untagged versions except latest 3
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: 'authorization-ui-web'
+          package-type: 'container'
+          min-versions-to-keep: 3
+          delete-only-untagged-versions: 'true'

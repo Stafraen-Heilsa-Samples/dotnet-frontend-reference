@@ -1,0 +1,68 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.PageModels.Events
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages.Roles
+@inject IViewLocalizer localizer
+
+<style>
+    table#roles-list tr.enabled-False {
+        text-decoration-line: line-through;
+    }
+</style>
+
+<script>
+    document.body.addEventListener("@HxTriggerAfterSwapEvents.RolesList.EnterEditMode", function(evt){
+        document.querySelector("#edit-mode-buttons").style.visibility = 'visible';
+    })
+</script>
+
+<form
+    hx-put
+    hx-page="@nameof(Roles)"
+    hx-page-handler="@Name.PageHandler(nameof(Roles.OnPutUpdateRolesAsync))"
+    hx-target="@HxTargets.This"
+    hx-swap="outerHTML">
+
+    <table id="all-roles-list">
+        <tr>
+            <th>@localizer["ID"]</th>
+            <th>@localizer["Name"]</th>
+            <th>@localizer["Enabled"]</th>
+            <th>@localizer["Description"]</th>
+            <th></th>
+        </tr>
+        @if (Model.RolesList is { Length: > 0 })
+        {
+            @foreach (var role in @Model.RolesList)
+            {
+                @await Html.PartialAsync(Partials.Authorization.Roles.DisplayRolesListRow, model: role)
+            }
+        }
+
+        <tr id="roles-add-new">
+            <td></td>
+            <td colspan="4">
+                <a href="#"
+                   class="btn btn-small btn-ghost"
+                   hx-get
+                   hx-page="@nameof(Roles)"
+                   hx-page-handler="@Name.PageHandler(nameof(Roles.OnGetCreateRoleAsync))"
+                   hx-target="@HxTargets.Authorization.Roles.RolesList.RolesAddNewId"
+                   hx-swap="beforebegin">
+                    @localizer["New..."]
+                </a>
+            </td>
+        </tr>
+    </table>
+    <div class="btn-section" id="edit-mode-buttons" style="visibility: hidden">
+        <a class="btn btn-ghost"
+           asp-page="@nameof(Roles)">@localizer["Cancel"]</a>
+
+        <button class="btn btn-destructive"
+                type="submit">@localizer["Save changes"]</button>
+    </div>
+</form>

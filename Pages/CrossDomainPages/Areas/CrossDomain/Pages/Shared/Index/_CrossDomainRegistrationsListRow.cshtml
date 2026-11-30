@@ -1,0 +1,71 @@
+@using Directorate.Health
+@using Directorate.Health.Authorization.Contracts.Responses.Authorization
+@using Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Index = Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages.Index
+@model Directorate.Health.Authorization.Contracts.Responses.Authorization.CrossDomain.CrossDomainRegistrationResponse
+@inject IViewLocalizer localizer
+<tr id="crossdomain-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>
+        @Model.Id
+    </td>
+    <td>
+        @Model.TokenExchangeName
+    </td>
+    <td>
+        @Model.ApplicationId
+    </td>
+    <td>
+        @Model.RedirectUri
+    </td>
+    <td>
+        @(Model.RedirectMode == RedirectMode.NewWindow ? localizer["New Window"] : localizer["Redirect"])
+    </td>
+    <td>
+        @if (Model.Enabled)
+        {
+            <span class="badge badge-success">@localizer["Yes"]</span>
+        }
+        else
+        {
+            <span class="badge badge-inactive">@localizer["No"]</span>
+        }
+    </td>
+    <td>
+        @Model.Created.ToString("yyyy-MM-dd HH:mm")
+    </td>
+    <td>
+        @if (Model.Enabled)
+        {
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               hx-patch
+               hx-page="@nameof(Index)"
+               hx-page-handler="@Name.PageHandler(nameof(Index.OnPatchDisableRegistrationAsync))"
+               hx-vals='{"RegistrationId": "@Model.Id"}'
+               hx-target="@HxTargets.CrossDomain.Index.CrossDomainRegistrationsListRow.CrossdomainListRowId(Model.Id)"
+               hx-swap="outerHTML"
+            >@localizer["Disable"]</a>
+        }
+        else
+        {
+            <a href="#"
+               class="btn btn-small btn-ghost"
+               hx-patch
+               hx-page="@nameof(Index)"
+               hx-page-handler="@Name.PageHandler(nameof(Index.OnPatchEnableRegistrationAsync))"
+               hx-vals='{"RegistrationId": "@Model.Id"}'
+               hx-target="@HxTargets.CrossDomain.Index.CrossDomainRegistrationsListRow.CrossdomainListRowId(Model.Id)"
+               hx-swap="outerHTML"
+            >@localizer["Enable"]</a>
+        }
+    </td>
+    <td>
+        <circle-button
+            ghost small
+            asp-page="@nameof(ViewCrossDomainRegistration)"
+            asp-route-registrationid="@Model.Id"
+        ></circle-button>
+    </td>
+</tr>

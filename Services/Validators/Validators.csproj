@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <AssemblyName>Directorate.Health.AuthorizationUI.Services.Validators</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Services.Validators</RootNamespace>
+    </PropertyGroup>
+
+</Project>

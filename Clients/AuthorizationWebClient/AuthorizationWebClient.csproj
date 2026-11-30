@@ -1,0 +1,110 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+
+        <AssemblyName>Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient</RootNamespace>
+        <UserSecretsId>Directorate.Health.AuthorizationWebUI</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Directorate.Health.Library.AspRclExtensions" Version="2026.9.22.1827" />
+        <PackageReference Include="Directorate.Health.Library.AspRlc.Localization" Version="2026.9.22.1827" />
+        <PackageReference Include="Directorate.Health.Library.AspRlc.VersionEndpoint" Version="2026.9.22.1829" />
+        <PackageReference Include="Directorate.Health.Library.CoreAuthentication" Version="2026.9.22.1827" />
+        <PackageReference Include="Directorate.Health.Library.IslandIsAuthentication" Version="2026.9.22.1829" />
+        <PackageReference Include="Directorate.Health.Library.LandlaeknirUi" Version="2026.9.22.1829" />
+
+        <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+        <PackageReference Include="Htmx" Version="1.13.0" />
+        <PackageReference Include="Htmx.TagHelpers" Version="1.13.0" />
+
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.15" />
+        <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.23.0" />
+
+        <PackageReference Include="Directorate.Health.Library.AspMiddleware" Version="2026.10.28.1150" />
+        <PackageReference Include="Microsoft.Kiota.Abstractions" Version="2.2.0" />
+        <PackageReference Include="Directorate.Health.Library.Serilog" Version="2026.9.22.1830" />
+        <PackageReference Include="Directorate.Health.Library.HealthChecks" Version="2026.9.22.1828" />
+        <PackageReference Include="SharpGrip.FluentValidation.AutoValidation.Mvc" Version="2.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Watch Include="**\*.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="PageModels\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Core\Providers\Providers.csproj" />
+      <ProjectReference Include="..\..\DependencyInjection\DependencyInjection\DependencyInjection.csproj" />
+      <ProjectReference Include="..\..\Pages\ApikeysPages\ApikeysPages.csproj" />
+      <ProjectReference Include="..\..\Pages\AuthorizationPages\AuthorizationPages.csproj" />
+      <ProjectReference Include="..\..\Pages\PagesShared\PagesShared.csproj" />
+      <ProjectReference Include="..\..\Pages\TokenExchangePages\TokenExchangePages.csproj" />
+      <ProjectReference Include="..\..\Pages\CrossDomainPages\CrossDomainPages.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="Resources\Pages\Index.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Index.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Pages\Shared\_Layout.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_Layout.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Pages\Shared\_Sidebar.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_Sidebar.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Pages\Shared\_Header.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_Header.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Pages\AccessDenied.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>AccessDenied.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Pages\SignedOut.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>SignedOut.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Resources\Pages\Index.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Index.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Pages\Shared\_Layout.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_Layout.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Pages\Shared\_Sidebar.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_Sidebar.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Pages\Shared\_Header.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_Header.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Pages\AccessDenied.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>AccessDenied.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Pages\SignedOut.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>SignedOut.is.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+</Project>

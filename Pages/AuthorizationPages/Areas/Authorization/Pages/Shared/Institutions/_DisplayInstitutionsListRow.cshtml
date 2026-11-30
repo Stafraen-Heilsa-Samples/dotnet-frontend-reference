@@ -1,0 +1,23 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.Authorization.Contracts.Authorization.Institutions.Institution
+@inject IViewLocalizer localizer
+<tr id="institution-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>@Model.Id</td>
+    <td>@Model.Name</td>
+    <td>@(Model.Enabled.HasValue && Model.Enabled.Value ? localizer["Yes"] : localizer["No"])</td>
+    <td>@Model.Description</td>
+    <td><a href="#"
+           class="btn btn-small btn-ghost"
+           hx-get
+           hx-page="@nameof(Institutions)"
+           hx-page-handler="@Name.PageHandler(nameof(Institutions.OnGetEditInstitutionsAsync))"
+           hx-vals='{"InstitutionId": "@Model.Id"}'
+           hx-target="@HxTargets.Authorization.Institutions.DisplayInstitutionsListRow.InstitutionListRowId(Model.Id)"
+           hx-swap="outerHTML">
+        @localizer["Edit"]
+    </a></td>
+</tr>

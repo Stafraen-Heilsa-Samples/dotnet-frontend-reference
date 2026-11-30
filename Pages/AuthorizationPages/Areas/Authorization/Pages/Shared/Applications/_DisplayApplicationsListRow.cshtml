@@ -1,0 +1,23 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.Authorization.Contracts.Authorization.Applications.Application
+@inject IViewLocalizer localizer
+<tr id="application-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>@Model.Id</td>
+    <td>@Model.Name</td>
+    <td>@(Model.Enabled.HasValue && Model.Enabled.Value ? localizer["Yes"] : localizer["No"])</td>
+    <td>@Model.Description</td>
+    <td><a href="#"
+           class="btn btn-small btn-ghost"
+           hx-get
+           hx-page="@nameof(Applications)"
+           hx-page-handler="@Name.PageHandler(nameof(Applications.OnGetEditApplicationsAsync))"
+           hx-vals='{"ApplicationId": "@Model.Id"}'
+           hx-target="@HxTargets.Authorization.Applications.DisplayApplicationsListRow.ApplicationListRowId(Model.Id)"
+           hx-swap="outerHTML">
+        @localizer["Edit"]
+    </a></td>
+</tr>

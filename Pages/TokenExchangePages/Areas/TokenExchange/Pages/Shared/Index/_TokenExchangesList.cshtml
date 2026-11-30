@@ -1,0 +1,21 @@
+@using Directorate.Health
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.TokenExchange.Areas.TokenExchange.Pages.Index
+@inject IViewLocalizer localizer
+<table id="tokenexchange-list">
+    <tr>
+        <th>@localizer["Name"]</th>
+        <th>@localizer["Type"]</th>
+        <th>@localizer["Description"]</th>
+        <th></th>
+        <th></th>
+    </tr>
+
+    @if (Model.TokenExchangeList is { Length: > 0 })
+    {
+        @foreach (var tokenExchange in Model.TokenExchangeList)
+        {
+            @await Html.PartialAsync(Partials.TokenExchange.Index.TokenExchangesListRow, model: @tokenExchange)
+        }
+    }
+</table>

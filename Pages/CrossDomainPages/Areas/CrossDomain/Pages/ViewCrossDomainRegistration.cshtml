@@ -1,0 +1,22 @@
+@page
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.AspRclExtensions.Pages
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.CrossDomain.Areas.CrossDomain.Pages.ViewCrossDomainRegistration
+@inject IViewLocalizer localizer
+@{
+    var isCreatingNew = Model.PageModel?.Action == ModelAction.Create;
+    ViewBag.Title = isCreatingNew ? localizer["New cross-domain registration"] : localizer["View cross-domain registration"];
+}
+
+@if( Request.Query.Has(QueryString.Handler, Name.PageHandler(nameof(ViewCrossDomainRegistration.OnGetCreateRegistrationAsync))))
+{
+    @await Html.PartialAsync(Partials.CrossDomain.ViewCrossDomainRegistration.EditCrossDomainRegistration, model:@Model.PageModel)
+}else
+{
+    @await Html.PartialAsync(Partials.CrossDomain.ViewCrossDomainRegistration.DisplayCrossDomainRegistration, model:@Model.PageModel)
+}

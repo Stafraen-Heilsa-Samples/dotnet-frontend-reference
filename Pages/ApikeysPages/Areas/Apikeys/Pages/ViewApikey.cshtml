@@ -1,0 +1,30 @@
+@page
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.AspRclExtensions.Pages;
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.ViewApikey
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["View apikey"];
+}
+<style>
+    h3 {
+        margin: 1em 0 .3em 0;
+    }
+
+    /* For this page only, scale the last column of every table to fit the remaining space */
+    td:last-child, th:last-child {
+        width: 100%;
+    }
+</style>
+
+@if( Request.Query.Has(QueryString.Handler, Name.PageHandler(nameof(ViewApikey.OnGetCreateApikeyAsync)) ))
+{
+    @await Html.PartialAsync(Partials.Apikeys.ViewApikey.EditApikey, model:@Model.PageModel)
+}else
+{
+    @await Html.PartialAsync(Partials.Apikeys.ViewApikey.DisplayApikey, model:@Model.PageModel)
+}

@@ -1,0 +1,40 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Library.AspRclExtensions
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.Authorization.Contracts.Apikeys.ScopeType
+@inject IViewLocalizer localizer
+<tr id="apikeyscope-list-row-@Model.Id">
+@using (Html.BeginCollectionItem(@Model.Id > 0 ? "apikeyEditScopes" : "apikeyNewScopes"))
+{
+    <input type="hidden" asp-for="@Model.Id">
+    <td>@(Model.Id > 0 ? Model.Id : "-")</td>
+    <td><input asp-for="@Model.Name"></td>
+    <td><input type="checkbox" asp-for="@Model.Enabled"></td>
+    <td><input asp-for="@Model.Description"></td>
+    <td class="td-fit">
+        @if (Model.Id > 0)
+        {
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               hx-get
+               hx-page="@nameof(ViewApikeyScopes)"
+               hx-page-handler="@Name.PageHandler(nameof(ViewApikeyScopes.OnGetDisplayScopeAsync))"
+               hx-vals='{"ScopeId": "@Model.Id"}'
+               hx-target="@HxTargets.Apikeys.ViewApikeyScopes.EditApikeyScopesListRow.ApikeyscopeListRowId(Model.Id)"
+               hx-swap="outerHTML">
+                @localizer["Cancel"]
+            </a>
+        }
+        else
+        {
+            <a href="#"
+               class="btn btn-small btn-destructive btn-ghost"
+               onclick="removeUnsavedTableRow(this);">@localizer["Remove"]</a>
+        }
+    </td>
+}
+</tr>

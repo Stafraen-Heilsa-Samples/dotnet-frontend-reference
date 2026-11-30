@@ -1,0 +1,23 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.Authorization.Contracts.Apikeys.ScopeType
+@inject IViewLocalizer localizer
+<tr id="apikeyscope-list-row-@Model.Id" class="enabled-@Model.Enabled">
+    <td>@Model.Id</td>
+    <td>@Model.Name</td>
+    <td>@(Model.Enabled ? localizer["Yes"] : localizer["No"])</td>
+    <td>@Model.Description</td>
+    <td><a href="#"
+           class="btn btn-small btn-ghost"
+           hx-get
+           hx-page="@nameof(ViewApikeyScopes)"
+           hx-page-handler="@Name.PageHandler(nameof(ViewApikeyScopes.OnGetEditScopeAsync))"
+           hx-vals='{"ScopeId": "@Model.Id"}'
+           hx-target="@HxTargets.Apikeys.ViewApikeyScopes.DisplayApikeyScopesListRow.ApikeyscopeListRowId(Model.Id)"
+           hx-swap="outerHTML">
+            @localizer["Edit"]
+        </a></td>
+</tr>

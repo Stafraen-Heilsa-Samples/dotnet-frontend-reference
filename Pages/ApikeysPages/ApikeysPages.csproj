@@ -1,0 +1,199 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+    <PropertyGroup>
+        <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+        <AssemblyName>Directorate.Health.AuthorizationUI.Pages.Apikeys</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Pages.Apikeys</RootNamespace>
+        <!-- Critical to have static assets included in the final website -->
+        <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="wwwroot\css\" />
+      <Folder Include="wwwroot\img\" />
+      <Folder Include="wwwroot\lib\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Areas\Apikeys\Pages\Index.cshtml" />
+      <AdditionalFiles Include="Areas\Apikeys\Pages\_ViewImports.cshtml" />
+      <AdditionalFiles Include="Areas\Apikeys\Pages\_ViewStart.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+
+        <PackageReference Include="Directorate.Health.Library.AspRclExtensions" Version="2026.9.22.1827" />
+
+        <PackageReference Include="directorate.health.library.asprclsourcegenerators" Version="2026.9.22.1827" />
+
+        <PackageReference Include="Directorate.Health.Library.LandlaeknirUi" Version="2026.9.22.1829" />
+
+        <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+        <PackageReference Include="Htmx" Version="1.13.0" />
+        <PackageReference Include="Htmx.TagHelpers" Version="1.13.0" />
+      <PackageReference Include="Directorate.Health.Authorization.Service.Contracts" Version="2026.11.27.929" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Core\Providers\Providers.csproj" />
+      <ProjectReference Include="..\..\Managers\ApikeyManager\ApikeyManager.csproj" />
+      <ProjectReference Include="..\..\Managers\AuthManager\AuthManager.csproj" />
+      <ProjectReference Include="..\PagesShared\PagesShared.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Index.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Index.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\ViewApikey.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ViewApikey.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\ViewApikeySettings.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ViewApikeySettings.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\ViewApikeyScopes.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ViewApikeyScopes.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\Index\_ApikeysList.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_ApikeysList.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\Index\_ApikeysListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_ApikeysListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_EditScopeListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditScopeListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_EditSettingListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditSettingListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_DisplayApikey.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayApikey.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_EditApikey.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditApikey.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeyScopes\_ApikeyScopesList.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_ApikeyScopesList.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeyScopes\_DisplayApikeyScopesListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayApikeyScopesListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeyScopes\_EditApikeyScopesListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditApikeyScopesListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeySettings\_ApikeySettingsList.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_ApikeySettingsList.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeySettings\_DisplayApikeySettingsListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_DisplayApikeySettingsListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeySettings\_EditApikeySettingsListRow.is.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>_EditApikeySettingsListRow.is.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Index.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Index.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\ViewApikey.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ViewApikey.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\ViewApikeySettings.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ViewApikeySettings.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\ViewApikeyScopes.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ViewApikeyScopes.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\Index\_ApikeysList.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_ApikeysList.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\Index\_ApikeysListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_ApikeysListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_EditScopeListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditScopeListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_EditSettingListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditSettingListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_DisplayApikey.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayApikey.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikey\_EditApikey.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditApikey.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeyScopes\_ApikeyScopesList.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_ApikeyScopesList.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeyScopes\_DisplayApikeyScopesListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayApikeyScopesListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeyScopes\_EditApikeyScopesListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditApikeyScopesListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeySettings\_ApikeySettingsList.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_ApikeySettingsList.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeySettings\_DisplayApikeySettingsListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_DisplayApikeySettingsListRow.is.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Areas\Apikeys\Pages\Shared\ViewApikeySettings\_EditApikeySettingsListRow.is.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>_EditApikeySettingsListRow.is.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+</Project>

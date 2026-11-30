@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+    <PropertyGroup>
+        <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+        <AssemblyName>Directorate.Health.AuthorizationUI.Pages.PagesShared</AssemblyName>
+        <RootNamespace>Directorate.Health.AuthorizationUI.Pages.PagesShared</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <PackageReference Include="Htmx" Version="1.13.0" />
+        <PackageReference Include="Htmx.TagHelpers" Version="1.13.0" />
+    </ItemGroup>
+</Project>

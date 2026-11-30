@@ -1,0 +1,18 @@
+h3 {
+    margin: 1em 0 .3em 0;
+}
+
+tr.unsaved-row td {
+    background: #00f6ad12!important;
+}
+
+table, textarea {
+    width: 100%;
+}
+
+
+
+/* For this page only, scale the last column of every table to fit the remaining space */
+table.tokenexchange-selected-details td:last-child, th:last-child {
+    width: 100%;
+}

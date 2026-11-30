@@ -1,0 +1,68 @@
+@keyframes loading-dots-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1
+    }
+
+    50% {
+        transform: scale(.8);
+        opacity: .4
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+.loading-dots {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.loading-dots .dot {
+    width: 16px;
+    height: 16px;
+    background: #5581c5;
+    border-radius: 50%;
+    animation: loading-dots-pulse 1.4s forwards cubic-bezier(.59,.01,.39,1) infinite
+}
+
+.loading-dots .dot:not(:last-child) {
+    margin-right: .2rem;
+}
+
+.loading-dots .dot:not(:last-child) {
+    margin-right: .4rem;
+}
+
+.loading-dots .dot:nth-child(2) {
+    animation-delay: .4s
+}
+
+.loading-dots .dot:nth-child(3) {
+    animation-delay: .8s
+}
+
+/* when only single dot then hide the other two */
+.loading-dots .dot-single:nth-child(2),
+.loading-dots .dot-single:nth-child(3) {
+    display: none
+}
+
+.loading-dots .dot-small {
+    width: 8px;
+    height: 8px;
+}
+
+.loading-dots .dot-large {
+    width: 32px;
+    height: 32px;
+}
+
+/* White dots for solid dark background */
+.loading-dots .dot-inverse {
+    background: #fff!important;
+}

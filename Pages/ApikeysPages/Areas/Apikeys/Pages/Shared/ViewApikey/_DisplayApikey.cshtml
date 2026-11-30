@@ -1,0 +1,196 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Managers.ApikeyManager.Interfaces
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Enums
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.PageModels
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.StandardProviders.Interfaces.Providers
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.PageModels.ViewApikey.ViewApikeyModel
+@inject IApikeyMaskingProvider apikeyMaskingProvider
+@inject IDateDisplayTransformer dateDisplayTransformer
+@inject IApikeyEditorManager apikeyEditorManager
+@inject IViewLocalizer localizer
+@{
+    ViewBag.Title = localizer["View Apikey"];
+}
+@if (apikeyEditorManager.IsKeyReadonly(Model.SelectedApikey.Value!))
+{
+    @await Html.PartialAsync("_NotificationBanner",
+                             new NotificationBannerModel(
+                                                         localizer["This key is in use by this system, disabling this key or removing access scopes may cause this website to stop functioning correctly."],
+                                                         title: localizer["Warning"],
+                                                         severity: BannerSeverity.Warning))
+}
+
+<section id="view-apikey-section">
+    <table>
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Value" class="control-label">@localizer["Apikey"]</label></td>
+            <td>@if (Model.SelectedApikey.Id <= 0)
+                {
+                    <i>@localizer["Will be auto generated when key is saved"]</i>
+                }
+                else
+                {
+                    <span style="font-size: .8em; margin-right: .2em">
+                    <a href="#" onclick="fetchApikeyValueToClipboard('@Model.SelectedApikey.Id');"><i
+                            class="fa-regular fa-paste"></i></a>
+                </span>
+                    @($"{apikeyMaskingProvider.MaskSensitive(Model.SelectedApikey.Value)}...")
+                }
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Description" class="control-label">@localizer["Description"]</label></td>
+            <td>@Model.SelectedApikey.Description</td>
+        </tr>
+        @{
+            var systemIdSetting = Model.SelectedApikey.Settings?.FirstOrDefault(
+                s => s.Name != null && s.Name.Equals("system_id", StringComparison.OrdinalIgnoreCase));
+        }
+        <tr>
+            <td><label class="control-label">@localizer["Grants access to"]</label></td>
+            <td>@if (systemIdSetting != null && !string.IsNullOrWhiteSpace(systemIdSetting.Value))
+                {
+                    @systemIdSetting.Value
+                }
+                else
+                {
+                    <i>@localizer["Not defined"]</i>
+                }
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Enabled" class="control-label">@localizer["Enabled"]</label></td>
+            <td>@if (Model.SelectedApikey.Enabled)
+                {
+                    <i class="yes">@localizer["Yes"]</i>
+                }
+                else
+                {
+                    <i class="no">@localizer["No"]</i>
+                }
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Expires" class="control-label">@localizer["Expires"]</label></td>
+            <td>@if (Model.SelectedApikey.Expires != null)
+                {
+                    @dateDisplayTransformer.DateAndTime(Model.SelectedApikey.Expires.Value)
+                }
+                else
+                {
+                    <i>@localizer["No Expiry"]</i>
+                }
+            </td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Created" class="control-label">@localizer["Created"]</label></td>
+            <td>@dateDisplayTransformer.DateAndTime(Model.SelectedApikey.Created)</td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.CreatedBy" class="control-label">@localizer["Created by"]</label></td>
+            <td>@if (Model.SelectedApikey.CreatedBy != null)
+                {
+                    @Model.SelectedApikey.CreatedBy
+                }
+                else
+                {
+                    <i>@localizer["Unknown"]</i>
+                }
+            </td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Updated" class="control-label">@localizer["Updated"]</label></td>
+            <td>@dateDisplayTransformer.DateAndTime(Model.SelectedApikey.Updated)</td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.UpdatedBy" class="control-label">@localizer["Updated by"]</label></td>
+            <td>@if (Model.SelectedApikey.UpdatedBy != null)
+                {
+                    @Model.SelectedApikey.UpdatedBy
+                }
+                else
+                {
+                    <i>@localizer["Unknown"]</i>
+                }
+            </td>
+        </tr>
+    </table>
+
+    @{
+        var otherSettings = Model.SelectedApikey.Settings?.Where(
+            s => s.Name == null || !s.Name.Equals("system_id", StringComparison.OrdinalIgnoreCase)).ToArray();
+    }
+    <h3>@localizer["Settings"]</h3>
+    @if (otherSettings != null && otherSettings.Length > 0)
+    {
+        <table>
+            <tr>
+                <th>@localizer["Name"]</th>
+                <th>@localizer["Value"]</th>
+                <th>@localizer["Description"]</th>
+            </tr>
+            @foreach (var setting in otherSettings)
+            {
+                @await Html.PartialAsync(Partials.Apikeys.ViewApikey.DisplaySettingListRow, model: setting)
+            }
+        </table>
+    }
+    else
+    {
+        <i>@localizer["No settings assigned"]</i>
+    }
+
+    <h3>@localizer["Scopes"]</h3>
+    @if (Model.SelectedApikey.Scopes != null && Model.SelectedApikey.Scopes.Length > 0)
+    {
+        <table>
+            <tr>
+                <th>@localizer["Name"]</th>
+                <th>@localizer["Description"]</th>
+            </tr>
+            @foreach (var scope in Model.SelectedApikey.Scopes)
+            {
+                @await Html.PartialAsync(Partials.Apikeys.ViewApikey.DisplayScopeListRow, model: scope)
+            }
+        </table>
+    }
+    else
+    {
+        <i>@localizer["No access scopes assigned"]</i>
+    }
+
+    <div class="btn-section">
+        <button
+            hx-get
+            hx-page="@nameof(ViewApikey)"
+            hx-page-handler="@Name.PageHandler(nameof(ViewApikey.OnGetEditApikeyAsync))"
+            hx-vals='{"ApiKeyId": "@Model.SelectedApikey.Id"}'
+            hx-target="@HxTargets.Apikeys.ViewApikey.DisplayApikey.ViewApikeySectionId"
+            hx-swap="outerHTML"
+            class="btn">
+            @localizer["Modify key..."]
+        </button>
+        @if (!apikeyEditorManager.IsKeyReadonly(Model.SelectedApikey.Value!))
+        {
+            <button
+                hx-delete
+                hx-page="@nameof(ViewApikey)"
+                hx-page-handler="@Name.PageHandler(nameof(ViewApikey.OnDeleteApikeyAsync))"
+                hx-vals='{"apikeyId": "@Model.SelectedApikey.Id"}'
+                hx-confirm="@localizer["Are you sure you want to permanently delete this API key? This action cannot be undone."]"
+                class="btn btn-destructive">
+                @localizer["Delete key"]
+            </button>
+        }
+    </div>
+</section>

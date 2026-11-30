@@ -1,0 +1,121 @@
+name: authorization-ui-web build and test
+run-name: ${{ github.head_ref }} | 1/2 (build, test, wait for review)
+
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: authorization-ui-web
+
+jobs:
+  ###########################################################
+  verify:
+    if: github.repository_owner == 'Stafraen-Heilsa'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.pr_name.outputs.version }}
+      prefix: ${{ steps.pr_name.outputs.prefix }}
+      prid: ${{ steps.pr_name.outputs.prid }}
+      sha: ${{ steps.pr_name.outputs.sha }}
+    steps:
+      # Disabling shallow cloning by specifying the fetch depth
+      - name: Check out the source code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Verify Pull Request Name
+        id: pr_name
+        uses: Stafraen-Heilsa/github-actions/general/verify-pr-name@main
+
+      - name: Version
+        run: echo "${{ steps.pr_name.outputs.version }}"
+
+  ###########################################################
+  build-and-test:
+    runs-on: ubuntu-latest
+    needs: [verify]
+    steps:
+      - name: VERSION
+        run: echo '${{needs.verify.outputs.version}}'
+
+      # Disabling shallow cloning by specifying the fetch depth
+      - name: Check out the source code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Build and test solution
+        id: publish
+        uses: Stafraen-Heilsa/github-actions/.NET/actions/build-and-test@main
+        with:
+          sonar-organization: ${{ vars.SONAR_ORG }}
+          debug: true
+          version: ${{needs.verify.outputs.version}}
+          test-project-path: ""
+          repository-token: ${{ secrets.REPOSITORY_TOKEN }}
+          repository-user: ${{ secrets.REPOSITORY_USER }}
+          sonar-token: ${{ secrets.SONAR_TOKEN }}
+          sonar-project-key: "<sonar-project-key>"
+          sonar-exclusions: "**/wwwroot/**, Docs/**, Tests/**, Core/Contracts/**, Core/Configuration/**, Endpoints/**/Validators/**, DependencyInjection/DependencyInjection/**, .github/**, .kube/**, .idea/**"
+          dotnet-version: '10.x'
+          sonar-disabled: true
+
+      - name: Publish Webservice
+        id: publish-service
+        uses: Stafraen-Heilsa/github-actions/.NET/actions/publish-project@main
+        with:
+          project-path: "Clients/AuthorizationWebClient/AuthorizationWebClient.csproj"
+
+      - name: Upload service artifact for next job
+        uses: actions/upload-artifact@v7
+        with:
+          name: .publishservice__${{ needs.verify.outputs.sha }}
+          path: ${{ steps.publish-service.outputs.publish-path }}
+          include-hidden-files: true
+
+      - name: Upload kube configuration service artifact for next jobs
+        uses: actions/upload-artifact@v7
+        with:
+          name: .kubefiles__${{ needs.verify.outputs.sha }}
+          path: .kube
+          include-hidden-files: true
+
+      - name: Upload workflow configuration service artifact for next jobs
+        uses: actions/upload-artifact@v7
+        with:
+          name: .githubfiles__${{ needs.verify.outputs.sha }}
+          path: .github
+          include-hidden-files: true
+
+  ###########################################################
+  auto-approve-pr:
+    runs-on: ubuntu-latest
+    needs:
+      - verify
+      - build-and-test
+    steps:
+      # The token must be minted in the SAME job that uses it, it cannot be
+      # passed between jobs. It is scoped to this repository only and expires
+      # after 1 hour.
+      #
+      # permission-members is required, not defensive: general/auto-approve-pr
+      # calls teams.getMembershipForUserInOrg on the release/*-prerelease* path.
+      - name: Mint a GitHub App token for the approval
+        id: app_token
+        uses: Stafraen-Heilsa/github-actions/apps/StafraenHeilsaApp@main
+        with:
+          client-id: ${{ vars.CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          permission-pull-requests: write # Create and submit the approval review
+          permission-members: read        # Team membership check on release/*-prerelease*
+
+      - name: Automatically approve PRs if possible
+        uses: Stafraen-Heilsa/github-actions/general/auto-approve-pr@main
+        id: auto_approve_pr
+        with:
+          repository: ${{ github.repository }}
+          prid: ${{needs.verify.outputs.prid}}
+          github-token: ${{ steps.app_token.outputs.token }} # Must be an App token: a review made with GITHUB_TOKEN does not trigger workflow 2

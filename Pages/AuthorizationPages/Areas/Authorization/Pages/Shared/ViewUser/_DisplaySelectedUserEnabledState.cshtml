@@ -1,0 +1,31 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Authorization.Areas.Authorization.Pages
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Htmx.TagHelpers
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.Authorization.Contracts.Authorization.Users.User
+@inject IViewLocalizer localizer
+<span id="user-enabled-state">
+    @if (Model.Enabled)
+    {
+        <i class="fa-solid fa-square-check yes"></i>@localizer["Enabled"]
+        <a href="#"
+           hx-patch
+           hx-page="@nameof(Users)"
+           hx-page-handler="@Name.PageHandler(nameof(Users.OnPatchDisableUserAsync))"
+           hx-vals='{"UserId": "@Model.Id"}'
+           hx-target="@HxTargets.Authorization.ViewUser.DisplaySelectedUserEnabledState.UserEnabledStateId"
+           hx-swap="outerHTML"><i class="fa-solid fa-user-slash"></i></a>
+    }
+    else
+    {
+        <i class="fa-solid fa-circle-xmark no"></i>@localizer["Disabled"]
+        <a href="#"
+           hx-patch
+           hx-page="@nameof(Users)"
+           hx-page-handler="@Name.PageHandler(nameof(Users.OnPatchReEnableUserAsync))"
+           hx-vals='{"UserId": "@Model.Id"}'
+           hx-target="@HxTargets.Authorization.ViewUser.DisplaySelectedUserEnabledState.UserEnabledStateId"
+           hx-swap="outerHTML"><i class="fa-solid fa-user"></i></a>
+    }
+</span>

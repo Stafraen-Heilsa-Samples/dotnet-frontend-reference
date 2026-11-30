@@ -1,0 +1,36 @@
+@page
+@attribute [AllowAnonymous]
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Mvc.Localization
+@model Directorate.Health.AuthorizationUI.Clients.AuthorizationWebClient.Pages.SignedOut
+@inject IViewLocalizer localizer
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        @localizer["Signed out"]
+    </title>
+    <style>
+        body {
+            font-family: Calibri, sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+    <content>
+        <main style="view-transition-name: main-content">
+            <h2>@localizer["Signed out"]</h2>
+            <a href="/">@localizer["Log in again"]</a>
+        </main>
+    </content>
+</div>
+</body>
+</html>

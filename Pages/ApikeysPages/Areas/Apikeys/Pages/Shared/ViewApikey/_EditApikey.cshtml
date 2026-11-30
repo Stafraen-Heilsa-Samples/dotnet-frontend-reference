@@ -1,0 +1,195 @@
+@using Directorate.Health
+@using Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages
+@using Directorate.Health.AuthorizationUI.Pages.PagesShared.Constants
+@using Directorate.Health.Library.AspRclExtensions.Htmx
+@using Directorate.Health.Library.StandardProviders.Interfaces.Providers
+@using Directorate.Health.Library.StandardProviders.Interfaces.Transformers
+@using Htmx.TagHelpers
+@using Directorate.Health.Library.AspRclExtensions.Pages;
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using Index = Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.Pages.Index
+
+@model Directorate.Health.AuthorizationUI.Pages.Apikeys.Areas.Apikeys.PageModels.ViewApikey.ViewApikeyModel
+@inject IDateDisplayTransformer dateDisplayTransformer
+@inject IApikeyMaskingProvider apikeyMaskingProvider
+@inject IViewLocalizer localizer
+@{
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+    ViewBag.Title = Model.SelectedApikey?.Id <= 0 ? localizer["Create new apikey"] : localizer["Edit Apikey"];
+    ViewBag.AllScopeTypes = Model.AllScopes;
+    ViewBag.AllSettingTypes = Model.AllSettings;
+    var isCreatingNewKey = Context.Request.Query.Has(QueryString.Handler, Name.PageHandler(nameof(ViewApikey.OnGetCreateApikeyAsync)));
+}
+
+<form
+    hx-put
+    hx-page="@nameof(ViewApikey)"
+    hx-page-handler="@Name.PageHandler(nameof(ViewApikey.OnPutUpdateApikeyAsync))"
+    hx-target="@HxTargets.This"
+    hx-swap="outerHTML">
+    <table>
+        @if (!isCreatingNewKey)
+        {
+            <tr>
+                <td><label asp-for="@Model.SelectedApikey.Value" class="control-label">@localizer["Apikey"]</label></td>
+                <td>
+                    <span style="font-size: .8em; margin-right: .2em">
+                        <a href="#" onclick="fetchApikeyValueToClipboard('@Model.SelectedApikey.Id');"><i class="fa-regular fa-paste"></i></a>
+                    </span>
+                    @($"{apikeyMaskingProvider.MaskSensitive(Model.SelectedApikey.Value)}...")
+                </td>
+            </tr>
+        }
+        else
+        {
+            <tr>
+                <td><label asp-for="@Model.NewApikeyValues.Authority" class="control-label">@localizer["Authority"]</label></td>
+                <td><input asp-for="@Model.NewApikeyValues.Authority" maxlength="55"></td>
+            </tr>
+            <tr>
+                <td><label asp-for="@Model.NewApikeyValues.Environment" class="control-label">@localizer["Environment"]</label></td>
+                <td><input asp-for="@Model.NewApikeyValues.Environment" maxlength="55"></td>
+            </tr>
+            <tr>
+                <td><label asp-for="@Model.NewApikeyValues.SystemName" class="control-label">@localizer["System name"]</label></td>
+                <td><input asp-for="@Model.NewApikeyValues.SystemName" maxlength="55"></td>
+            </tr>
+        }
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Description" class="control-label">@localizer["Description"]</label></td>
+            <td><input asp-for="@Model.SelectedApikey.Description" maxlength="250"></td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.SystemId" class="control-label">@localizer["Grants access to"]</label></td>
+            <td>
+                <select asp-for="@Model.SystemId" asp-items="@Model.AllApplications" required>
+                    <option value="">@localizer["Select system"]</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><label asp-for="@Model.SelectedApikey.Expires" class="control-label">@localizer["Expires"]</label></td>
+            <td><input asp-for="@Model.SelectedApikey.Expires" type="date"></td>
+        </tr>
+        @if (!isCreatingNewKey)
+        {
+            <tr>
+                <td><label asp-for="@Model.SelectedApikey.Enabled" class="control-label">@localizer["Enabled"]</label></td>
+                <td><input type="checkbox" asp-for="@Model.SelectedApikey.Enabled"></td>
+            </tr>
+            <tr>
+                <td><label asp-for="@Model.SelectedApikey.Created" class="control-label">@localizer["Created"]</label></td>
+                <td>@dateDisplayTransformer.LongDate(Model.SelectedApikey.Created)</td>
+            </tr>
+            <tr>
+                <td><label asp-for="@Model.SelectedApikey.CreatedBy" class="control-label">@localizer["Created by"]</label></td>
+                <td>
+                    @if (Model.SelectedApikey.CreatedBy != null)
+                    {
+                        @Model.SelectedApikey.CreatedBy
+                    }
+                    else
+                    {
+                        <i>@localizer["Unknown"]</i>
+                    }
+                </td>
+            </tr>
+            @if (Model.SelectedApikey.Updated != null)
+            {
+                <tr>
+                    <td><label asp-for="@Model.SelectedApikey.Updated" class="control-label">@localizer["Updated"]</label></td>
+                    <td>@dateDisplayTransformer.LongDate(Model.SelectedApikey.Updated)</td>
+                </tr>
+                <tr>
+                    <td><label asp-for="@Model.SelectedApikey.UpdatedBy" class="control-label">@localizer["Updated by"]</label></td>
+                    <td>
+                        @if (Model.SelectedApikey.UpdatedBy != null)
+                        {
+                            @Model.SelectedApikey.UpdatedBy
+                        }
+                        else
+                        {
+                            <i>@localizer["Unknown"]</i>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </table>
+
+   <h3>@localizer["Settings"]</h3>
+
+   <table>
+       @{
+           var otherSettings = Model.SelectedApikey.Settings?.Where(
+               s => s.Name == null || !s.Name.Equals("system_id", StringComparison.OrdinalIgnoreCase)).ToArray();
+       }
+       @if (otherSettings != null && otherSettings.Length > 0)
+    {
+        @foreach (var setting in otherSettings)
+        {
+            @await Html.PartialAsync(Partials.Apikeys.ViewApikey.EditSettingListRow, model: setting)
+        }
+    }
+       <tr id="apikeys-settings-add-new">
+           <td colspan="4">
+               <a href="#"
+                  class="btn btn-small btn-ghost"
+                  hx-get
+                  hx-page="@nameof(ViewApikey)"
+                  hx-page-handler="@Name.PageHandler(nameof(ViewApikey.OnGetAddNewSettingToApikeyAsync))"
+                  hx-vals='{"ApiKeyId": "@Model.SelectedApikey.Id"}'
+                  hx-target="@HxTargets.Apikeys.ViewApikey.EditApikey.ApikeysSettingsAddNewId"
+                  hx-swap="beforebegin">
+                   @localizer["Add new setting"]
+               </a></td>
+       </tr>
+   </table>
+
+<h3>@localizer["Scopes"]</h3>
+
+<table>
+    @if (Model.SelectedApikey.Scopes != null && Model.SelectedApikey.Scopes.Length > 0)
+    {
+        @foreach (var scope in Model.SelectedApikey.Scopes)
+        {
+            @await Html.PartialAsync(Partials.Apikeys.ViewApikey.EditScopeListRow, model: scope)
+        }
+    }
+
+    <tr id="apikeys-scope-add-new">
+        <td colspan="2">
+            <a href="#"
+               class="btn btn-small btn-ghost"
+               hx-get
+               hx-page="@nameof(ViewApikey)"
+               hx-page-handler="@Name.PageHandler(nameof(ViewApikey.OnGetAddNewScopeToApikeyAsync))"
+               hx-vals='{"ApiKeyId": "@Model.SelectedApikey.Id"}'
+               hx-target="@HxTargets.Apikeys.ViewApikey.EditApikey.ApikeysScopeAddNewId"
+               hx-swap="beforebegin">
+                @localizer["Add new scope"]
+            </a></td>
+    </tr>
+</table>
+
+    <div class="btn-section">
+        <input type="hidden" asp-for="@Model.SelectedApikey.Id">
+        <input type="hidden" asp-for="@Model.Action">
+
+        @if (!isCreatingNewKey)
+    {
+        <a class="btn btn-ghost"
+               asp-page="@nameof(ViewApikey)"
+               asp-route-apikeyid="@Model.SelectedApikey.Id">@localizer["Cancel"]</a>
+    }
+    else
+    {
+        <a class="btn btn-ghost"
+               asp-page="@nameof(Index)">@localizer["Cancel"]</a>
+    }
+
+        <button class="btn btn-destructive"
+                type="submit">@localizer["Save changes"]</button>
+    </div>
+</form>
