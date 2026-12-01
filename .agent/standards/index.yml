@@ -46,7 +46,7 @@ code-quality:
 
 testing:
   unit-tests:
-    description: xUnit, FluentAssertions, Moq, 65% coverage target, Managers/Validators focus
+    description: xUnit, FluentAssertions, Moq, >=80% new-code and >=65% total coverage (Þróunarhandbók 6. útg., kafli 13.2.1), Managers/Validators focus
 
 security:
   security-rules:
