@@ -17,7 +17,7 @@ The Docs folder has no code dependencies on any layer. It provides documentation
 
 - **Architecture diagrams** showing the relationship between layers
 - **Configuration guides** for the Clients layer
-- **API documentation** for DataAccess integrations
+- **API documentation** for Repositories integrations
 - **Business rules documentation** for the Managers layer
 
 ## Structure

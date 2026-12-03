@@ -5,7 +5,7 @@ namespace Directorate.Health.AuthorizationUI.Core.Configuration.Exceptions;
 /// This exception typically results in a 404 Not Found response being returned to the client.
 /// </summary>
 /// <remarks>
-/// This exception is thrown by the DataAccess layer when API calls to the Authorization Service
+/// This exception is thrown by the Repositories layer when API calls to the Authorization Service
 /// return no results for a specific resource lookup (e.g., user by ID, apikey by ID).
 /// It is also thrown when create or update operations fail to return the expected entity,
 /// indicating a potential system error where the operation appeared to succeed but the

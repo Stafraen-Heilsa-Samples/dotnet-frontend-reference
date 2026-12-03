@@ -53,7 +53,7 @@ The Managers layer encapsulates business rules and orchestrates data access oper
 - Allows different authorization rules for reads vs writes
 - Enables different optimization strategies (e.g., caching for reads)
 
-### Data Access Layer (DataAccess/AuthorizationServiceApiAccess)
+### Data Access Layer (Repositories/AuthorizationServiceApiAccess)
 
 The data access layer contains HTTP client implementations for communicating with the external Authorization Service API. It uses the standard `IHttpClientFactory` pattern ([Official Docs](https://learn.microsoft.com/aspnet/core/fundamentals/http-requests)) with organization-specific extensions.
 

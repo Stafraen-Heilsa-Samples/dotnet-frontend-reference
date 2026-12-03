@@ -20,7 +20,7 @@ The DependencyInjection layer has the following relationships:
 - **Clients** - Called by Program.cs to register all services
 - **All Other Layers** - Discovers and invokes their ServiceRegistry implementations
 
-Each layer (Core, DataAccess, Managers, Pages, Services) contains its own ServiceRegistry class that implements IServiceRegistry. The DependencyInjection layer discovers these implementations and invokes them during application startup.
+Each layer (Core, Repositories, Managers, Pages, Services) contains its own ServiceRegistry class that implements IServiceRegistry. The DependencyInjection layer discovers these implementations and invokes them during application startup.
 
 ## Internal Libraries Used in This Layer
 

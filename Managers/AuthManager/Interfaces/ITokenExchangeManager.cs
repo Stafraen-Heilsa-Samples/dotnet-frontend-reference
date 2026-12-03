@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.AuthManager.Interfaces;
 /// for Authorization Service tokens, enabling federated authentication scenarios.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Auth.Interfaces.ITokenExchangeApiAccess"/>
 /// and automatically populate audit fields (UpdatedBy) using the current authenticated user.
 /// Token exchanges are used to configure trust relationships with external identity providers,
@@ -40,7 +40,7 @@ public interface ITokenExchangeManager
     /// </returns>
     /// <remarks>
     /// The returned token exchange includes all configuration properties and associated application IDs.
-    /// Unlike the DataAccess layer, this method returns <c>null</c> for invalid IDs rather than
+    /// Unlike the Repositories layer, this method returns <c>null</c> for invalid IDs rather than
     /// throwing an exception.
     /// </remarks>
     Task<TokenExchange?> GetTokenExchangeAsync(long tokenExchangeId);

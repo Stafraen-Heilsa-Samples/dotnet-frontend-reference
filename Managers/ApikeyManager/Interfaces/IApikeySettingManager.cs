@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.ApikeyManager.Interfaces;
 /// key-value pairs to be attached to each API key for custom configuration.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Apikeys.Interfaces.IApikeySettingsApiAccess"/>
 /// and automatically populate audit fields (IssuedBy) using the current authenticated user.
 /// Setting types define the available configuration keys; actual values are stored as

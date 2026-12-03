@@ -50,7 +50,7 @@ Use the Infrastructure folder when you need to:
 Do not use the Infrastructure folder for:
 
 - Business logic (belongs in Managers)
-- External API access code (belongs in DataAccess)
+- External API access code (belongs in Repositories)
 - UI pages or components (belongs in Pages)
 - Shared contracts, DTOs, or configuration (belongs in Core)
 - Utilities that could be useful across multiple applications (should be a separate Directorate.Health.Library.* package)

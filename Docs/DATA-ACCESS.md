@@ -4,7 +4,7 @@ This document describes the HTTP client implementations for communicating with t
 
 ## Overview
 
-The Data Access layer is located at `DataAccess/AuthorizationServiceApiAccess/` and provides HTTP client implementations for all API operations. It abstracts the details of HTTP communication, serialization, and error handling from the upper layers.
+The Data Access layer is located at `Repositories/AuthorizationServiceApiAccess/` and provides HTTP client implementations for all API operations. It abstracts the details of HTTP communication, serialization, and error handling from the upper layers.
 
 The layer uses the standard `IHttpClientFactory` pattern ([Official Docs](https://learn.microsoft.com/aspnet/core/fundamentals/http-requests)) with organization-specific extensions from `Directorate.Health.Library.*` packages that add retry handling, header propagation, and enhanced error handling.
 
@@ -23,7 +23,7 @@ The pipeline consists of three key components from internal libraries:
 ## Project Structure
 
 ```
-DataAccess/AuthorizationServiceApiAccess/
+Repositories/AuthorizationServiceApiAccess/
 ├── Auth/                           # Authorization domain APIs
 │   ├── Interfaces/
 │   │   ├── IUserApiAccess.cs

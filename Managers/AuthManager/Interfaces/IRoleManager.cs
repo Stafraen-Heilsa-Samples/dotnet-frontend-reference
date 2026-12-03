@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.AuthManager.Interfaces;
 /// Roles define the types of permissions that can be assigned to users within the system.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Auth.Interfaces.IRoleApiAccess"/>
 /// and automatically populate audit fields (IssuedBy) using the current authenticated user.
 /// Roles are used in combination with applications and institutions to define user permissions.

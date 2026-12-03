@@ -22,7 +22,7 @@ The solution follows the Onion Architecture pattern: dependencies point inward, 
 
 1. **Core** - configuration models, providers and exceptions with no external dependencies
 2. **Managers** - business logic and orchestration between the UI and data access
-3. **DataAccess** - HTTP clients for the backend Authorization Service API
+3. **Repositories** - HTTP clients for the backend Authorization Service API
 4. **Services** - cross-cutting services such as validators
 5. **Pages** - Razor Class Libraries (RCLs), one per functional area
 6. **Clients** - the executable web application that composes all layers
@@ -41,8 +41,6 @@ dotnet-frontend-reference/
 ├── Core/                       # Shared infrastructure and configuration
 │   ├── Configuration/          # Configuration models and options
 │   └── Providers/              # Session and authentication providers
-├── DataAccess/                 # API access layer
-│   └── AuthorizationServiceApiAccess/  # HTTP client implementations
 ├── DependencyInjection/        # Central DI registration
 ├── Docs/                       # Developer documentation (start at Docs/INDEX.md)
 ├── Infrastructure/             # Layer guidance only; shared libraries come from NuGet
@@ -55,6 +53,8 @@ dotnet-frontend-reference/
 │   ├── AuthorizationPages/
 │   ├── CrossDomainPages/
 │   └── TokenExchangePages/
+├── Repositories/               # API access layer
+│   └── AuthorizationServiceApiAccess/  # HTTP client implementations
 ├── Services/                   # Cross-cutting services
 │   └── Validators/             # FluentValidation validators
 └── Tests/

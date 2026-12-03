@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.AuthManager.Interfaces;
 /// Institutions represent organizations or facilities that can be associated with user role assignments.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Auth.Interfaces.IInstitutionApiAccess"/>
 /// and automatically populate audit fields (IssuedBy) using the current authenticated user.
 /// Institutions are used in combination with roles and applications to define user permissions.

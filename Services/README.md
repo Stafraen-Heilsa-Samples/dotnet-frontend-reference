@@ -1,6 +1,6 @@
 # Services - Cross-Cutting Services
 
-This folder contains cross-cutting services that provide functionality used across multiple layers of the application. In the Onion Architecture, these services typically include validators, formatters, and other utilities that don't fit neatly into the Managers or DataAccess layers.
+This folder contains cross-cutting services that provide functionality used across multiple layers of the application. In the Onion Architecture, these services typically include validators, formatters, and other utilities that don't fit neatly into the Managers or Repositories layers.
 
 ## Place in Onion Architecture
 
@@ -21,7 +21,7 @@ The Services layer has the following relationships:
 - **Managers** - May use validation services for business rule validation
 - **DependencyInjection** - Contains ServiceRegistry for registering Service classes
 
-The Services layer should not depend on DataAccess or Pages layers directly.
+The Services layer should not depend on Repositories or Pages layers directly.
 
 ## Internal Libraries Used in This Layer
 

@@ -21,7 +21,7 @@ The Clients layer depends on all other layers in the application:
 - **DependencyInjection** - Calls the central service registration
 - **Pages** - References Razor Class Libraries for UI components
 - **Managers** - Indirectly through DI registration
-- **DataAccess** - Indirectly through DI registration
+- **Repositories** - Indirectly through DI registration
 - **Services** - Indirectly through DI registration
 
 No other layer should have a direct dependency on the Clients layer. The Clients layer is the only layer that should reference the executable project types (Web SDK).

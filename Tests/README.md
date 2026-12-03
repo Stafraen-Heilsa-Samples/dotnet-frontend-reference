@@ -18,7 +18,7 @@ The Tests layer has the following relationships:
 - **Managers** - Primary target for unit tests; business logic validation
 - **Core** - Tests providers and configuration utilities
 - **Services** - Tests validators and cross-cutting services
-- **DataAccess** - May test data transformation logic (not HTTP calls)
+- **Repositories** - May test data transformation logic (not HTTP calls)
 
 The Tests layer should not test the Pages or Clients layers directly, as these are better suited for integration or end-to-end testing.
 

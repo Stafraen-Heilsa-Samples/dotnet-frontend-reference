@@ -9,7 +9,7 @@ namespace Directorate.Health.AuthorizationUI.Core.Configuration;
 /// </summary>
 /// <remarks>
 /// This configuration is bound from the application settings using the section name
-/// defined in <see cref="SectionName"/>. The configuration is used by the DataAccess
+/// defined in <see cref="SectionName"/>. The configuration is used by the Repositories
 /// layer's ServiceRegistry to configure the HTTP client used for all Authorization Service API calls.
 /// </remarks>
 public class AuthorizationServiceConfiguration : BaseHttpApiConfiguration

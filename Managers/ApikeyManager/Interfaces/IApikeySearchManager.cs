@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.ApikeyManager.Interfaces;
 /// write operations handled by <see cref="IApikeyEditorManager"/>.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Apikeys.Interfaces.IApikeyApiAccess"/>.
 /// This separation allows for optimized read paths and clearer responsibility boundaries.
 /// </remarks>

@@ -17,7 +17,7 @@ The Core layer sits at the center of the Onion Architecture. It contains code th
 The Core layer is referenced by all other layers in the application:
 
 - **Managers** - Uses configuration models and providers
-- **DataAccess** - Uses configuration models for API client settings
+- **Repositories** - Uses configuration models for API client settings
 - **Pages** - Uses providers for session and authentication context
 - **Services** - Uses configuration and shared utilities
 - **Clients** - Uses configuration and registers Core services
@@ -94,7 +94,7 @@ The Providers project contains:
 
 ### Don'ts
 
-- Don't add dependencies on Managers, DataAccess, Pages, or Services layers
+- Don't add dependencies on Managers, Repositories, Pages, or Services layers
 - Don't put business logic in the Core layer; it should only contain infrastructure concerns
 - Don't use static classes for providers; use interfaces and DI for testability
 - Don't hardcode configuration values; always use the Options pattern

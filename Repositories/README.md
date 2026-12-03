@@ -1,10 +1,12 @@
-# DataAccess - API Access Layer
+# Repositories - API Access Layer
 
 This folder contains the data access layer for the frontend application, which is responsible for communicating with backend APIs via HTTP. In a frontend application following the Onion Architecture, this layer abstracts the HTTP communication details and provides a clean interface for the Managers layer to interact with external services.
 
 ## Place in Onion Architecture
 
-The DataAccess layer sits between the Core layer and the Managers layer in the Onion Architecture. It is an infrastructure concern that implements the data access abstractions. In a frontend application, this layer replaces the traditional repository pattern with HTTP client implementations that communicate with backend APIs.
+The Repositories layer sits between the Core layer and the Managers layer in the Onion Architecture. It is an infrastructure concern that implements the data access abstractions. In a frontend application, the repositories are HTTP client implementations that communicate with backend APIs.
+
+Following the development handbook (Þróunarhandbók, appendix on solution layering and folder structure), projects under `Repositories/` are named by data source: `…ApiAccess` for external APIs (as here), `…DataAccess` for databases, `…StreamAccess` / `…QueueAccess` for queues and `…FileAccess` for files. A Razor frontend normally only needs `…ApiAccess` projects.
 
 This layer is responsible for:
 
@@ -16,14 +18,14 @@ This layer is responsible for:
 
 ## Relationship to Other Layers
 
-The DataAccess layer has the following relationships:
+The Repositories layer has the following relationships:
 
 - **Core** - Uses configuration models (BaseHttpApiConfiguration) for API client settings
 - **Managers** - Provides interfaces that Managers use to access backend data
 - **Clients** - Registered in the DI container by the Clients layer
 - **DependencyInjection** - Contains ServiceRegistry for registering API access services
 
-The DataAccess layer should not depend on Pages, Services, or Managers layers. It provides interfaces that are consumed by the Managers layer.
+The Repositories layer should not depend on Pages, Services, or Managers layers. It provides interfaces that are consumed by the Managers layer.
 
 ## Internal Libraries Used in This Layer
 
@@ -37,10 +39,10 @@ The DataAccess layer should not depend on Pages, Services, or Managers layers. I
 
 ## Structure
 
-The DataAccess folder is typically organized by the backend service being accessed:
+The Repositories folder is typically organized by the backend service being accessed:
 
 ```
-DataAccess/
+Repositories/
 └── AuthorizationServiceApiAccess/
     ├── AuthorizationServiceApiAccess.csproj  # Project file
     ├── ServiceRegistry.cs                     # DI registration
@@ -91,7 +93,7 @@ HTTP clients should be configured with Polly retry policies for transient fault 
 
 ### Error Handling
 
-Backend APIs return RFC 7807 Problem Details on errors. The DataAccess layer should parse these responses and throw appropriate exceptions:
+Backend APIs return RFC 7807 Problem Details on errors. The Repositories layer should parse these responses and throw appropriate exceptions:
 
 - `ValidationException` for 400 Bad Request with validation errors
 - `ResourceNotFoundException` for 404 Not Found
@@ -113,7 +115,7 @@ Backend APIs return RFC 7807 Problem Details on errors. The DataAccess layer sho
 ### Don'ts
 
 - Don't create HttpClient instances directly; use IHttpClientFactory
-- Don't put business logic in the DataAccess layer; it should only handle HTTP communication
+- Don't put business logic in the Repositories layer; it should only handle HTTP communication
 - Don't expose HTTP-specific details (HttpResponseMessage, etc.) to the Managers layer
 - Don't hardcode API endpoints; use configuration
 - Don't skip error handling; always parse and throw appropriate exceptions

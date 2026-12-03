@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.ApikeyManager.Interfaces;
 /// read operations handled by <see cref="IApikeySearchManager"/>.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Apikeys.Interfaces.IApikeyApiAccess"/>.
 /// This interface includes safety checks to prevent users from accidentally
 /// disabling or modifying the API key used by the UI itself.

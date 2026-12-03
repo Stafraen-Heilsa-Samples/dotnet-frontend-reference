@@ -38,7 +38,7 @@ Command Query Responsibility Segregation pattern where read operations (queries)
 
 ### AuthorizationServiceApiAccess
 
-HTTP client layer for communicating with the external Authorization Service API (`auth-service`). Contains 7 API access interfaces. Located at `DataAccess/AuthorizationServiceApiAccess/`. Uses `Authorization.Service.Contracts` NuGet package for DTOs.
+HTTP client layer for communicating with the external Authorization Service API (`auth-service`). Contains 7 API access interfaces. Located at `Repositories/AuthorizationServiceApiAccess/`. Uses `Authorization.Service.Contracts` NuGet package for DTOs.
 
 ### IUserApiAccess
 

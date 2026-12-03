@@ -21,7 +21,7 @@ The Pages layer has the following relationships:
 - **Clients** - Referenced by the main web client project to include RCL content
 - **DependencyInjection** - Contains ServiceRegistry for registering Page-related services
 
-The Pages layer should not depend on DataAccess directly. All data operations should go through the Managers layer.
+The Pages layer should not depend on Repositories directly. All data operations should go through the Managers layer.
 
 ## Internal Libraries Used in This Layer
 
@@ -156,7 +156,7 @@ else
 ### Don'ts
 
 - Don't put business logic in Razor Page handlers; use Managers
-- Don't call DataAccess directly from Pages; go through Managers
+- Don't call Repositories directly from Pages; go through Managers
 - Don't use client-side JavaScript frameworks (React, Vue, etc.); use HTMX
 - Don't hardcode text; use localization resources
 - Don't create circular dependencies between RCL projects

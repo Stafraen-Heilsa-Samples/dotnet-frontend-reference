@@ -359,7 +359,7 @@ htmx.logAll();
 
 ### Adding a New API Access
 
-1. Create the interface in `DataAccess/AuthorizationServiceApiAccess/YourDomain/Interfaces/`:
+1. Create the interface in `Repositories/AuthorizationServiceApiAccess/YourDomain/Interfaces/`:
    ```csharp
    public interface IYourApiAccess
    {

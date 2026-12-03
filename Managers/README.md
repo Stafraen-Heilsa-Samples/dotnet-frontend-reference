@@ -4,7 +4,7 @@ This folder contains the business logic layer of the application, which orchestr
 
 ## Place in Onion Architecture
 
-The Managers layer sits between the Core layer and the outer layers (Pages, DataAccess) in the Onion Architecture. It contains the application's business logic and coordinates between the presentation layer and data access layer.
+The Managers layer sits between the Core layer and the outer layers (Pages, Repositories) in the Onion Architecture. It contains the application's business logic and coordinates between the presentation layer and data access layer.
 
 This layer is responsible for:
 
@@ -19,7 +19,7 @@ This layer is responsible for:
 The Managers layer has the following relationships:
 
 - **Core** - Uses configuration models, providers (IAuthenticatedUserProvider, ISessionProvider), and custom exceptions
-- **DataAccess** - Calls API access interfaces to communicate with backend services
+- **Repositories** - Calls API access interfaces to communicate with backend services
 - **Pages** - Provides interfaces that Pages use to perform business operations
 - **DependencyInjection** - Contains ServiceRegistry for registering Manager services
 
@@ -119,7 +119,7 @@ public class UserManager : IUserManager
 
 ### Do's
 
-- Keep business logic in the Managers layer, not in Pages or DataAccess
+- Keep business logic in the Managers layer, not in Pages or Repositories
 - Use dependency injection for all dependencies
 - Implement the IAuthenticatedUserProvider to automatically populate audit fields
 - Define clear interfaces for each Manager to enable unit testing
@@ -131,7 +131,7 @@ public class UserManager : IUserManager
 ### Don'ts
 
 - Don't put UI-specific code (Razor, HTMX) in the Managers layer
-- Don't call HTTP clients directly; use the DataAccess layer interfaces
+- Don't call HTTP clients directly; use the Repositories layer interfaces
 - Don't expose data access implementation details to the Pages layer
 - Don't skip audit field population; always use IAuthenticatedUserProvider
 - Don't put validation logic in multiple places; centralize it in Managers

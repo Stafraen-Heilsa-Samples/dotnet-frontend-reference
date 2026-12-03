@@ -7,7 +7,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\Core\Configuration\Configuration.csproj" />
-      <ProjectReference Include="..\..\DataAccess\AuthorizationServiceApiAccess\AuthorizationServiceApiAccess.csproj" />
+      <ProjectReference Include="..\..\Repositories\AuthorizationServiceApiAccess\AuthorizationServiceApiAccess.csproj" />
     </ItemGroup>
 
     <ItemGroup>

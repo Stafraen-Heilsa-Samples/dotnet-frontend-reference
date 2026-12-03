@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.AuthManager.Interfaces;
 /// Applications represent the systems or services that users can be granted access to.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Auth.Interfaces.IApplicationApiAccess"/>
 /// and automatically populate audit fields (IssuedBy) using the current authenticated user.
 /// Applications are used in combination with roles and institutions to define user permissions.

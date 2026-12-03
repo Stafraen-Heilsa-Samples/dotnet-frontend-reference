@@ -6,7 +6,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthorizationWebClient", "C
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{D2439AAB-5172-4BE3-9023-58C72CFD73C7}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataAccess", "DataAccess", "{AA309E46-D5A8-4CF6-A2F8-EABF567A3434}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Repositories", "Repositories", "{AA309E46-D5A8-4CF6-A2F8-EABF567A3434}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DependencyInjection", "DependencyInjection", "{968000F5-A584-476D-8CAB-ECC98AAB80CF}"
 EndProject
@@ -48,7 +48,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthorizationPages", "Pages
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApikeyManager", "Managers\ApikeyManager\ApikeyManager.csproj", "{D230A455-D526-40A7-A8AF-5817C9829876}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthorizationServiceApiAccess", "DataAccess\AuthorizationServiceApiAccess\AuthorizationServiceApiAccess.csproj", "{B7F95E96-6F53-4EC6-999C-B51A8DD2023C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthorizationServiceApiAccess", "Repositories\AuthorizationServiceApiAccess\AuthorizationServiceApiAccess.csproj", "{B7F95E96-6F53-4EC6-999C-B51A8DD2023C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{B6AE72C2-F3DC-4A48-A7EA-3F34DC9E3273}"
 EndProject

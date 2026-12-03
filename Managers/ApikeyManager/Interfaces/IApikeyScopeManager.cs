@@ -8,7 +8,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.ApikeyManager.Interfaces;
 /// each key is authorized to perform.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Apikeys.Interfaces.IApikeyScopeApiAccess"/>
 /// and automatically populate audit fields (IssuedBy) using the current authenticated user.
 /// Scopes are referenced by ID when assigning them to API keys.

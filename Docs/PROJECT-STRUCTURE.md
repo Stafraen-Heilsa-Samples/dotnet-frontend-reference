@@ -10,11 +10,11 @@ authorization-ui-web/
 ├── .kube/                      # Kubernetes deployment manifests
 ├── Clients/                    # Main web application host
 ├── Core/                       # Infrastructure and configuration
-├── DataAccess/                 # HTTP client layer for external APIs
 ├── DependencyInjection/        # Service registration and composition
 ├── Docs/                       # Developer documentation
 ├── Managers/                   # Business logic layer
 ├── Pages/                      # UI Razor Class Libraries
+├── Repositories/               # HTTP client layer for external APIs
 ├── Services/                   # Cross-cutting services (validators)
 ├── Tests/                      # Unit test projects
 ├── AuthorizationWebUI.sln      # Visual Studio solution file
@@ -141,12 +141,12 @@ Managers/
 
 The ApikeyManager uses a CQRS-inspired pattern, separating read operations (Search) from write operations (Editor).
 
-## DataAccess Directory
+## Repositories Directory
 
-The DataAccess directory contains HTTP client implementations for the external Authorization Service API.
+The Repositories directory contains HTTP client implementations for the external Authorization Service API.
 
 ```
-DataAccess/
+Repositories/
 └── AuthorizationServiceApiAccess/
     ├── Auth/
     │   ├── Interfaces/

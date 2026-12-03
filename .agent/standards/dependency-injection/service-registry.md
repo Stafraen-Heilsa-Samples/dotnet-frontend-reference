@@ -32,7 +32,7 @@ services.AddValidatorsFromAssemblyContaining<CreateUserRequestValidator>();
 ```
 
 ## Service Lifetimes
-- **Transient** - default (Managers, DataAccess)
+- **Transient** - default (Managers, Repositories)
 - **Scoped** - request-specific state
 - **Singleton** - HttpClient factories
 

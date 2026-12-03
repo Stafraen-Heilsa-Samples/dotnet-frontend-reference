@@ -8,15 +8,15 @@ namespace Directorate.Health.AuthorizationUI.Tests.UnitTests.Architecture;
 public class LayeringTests
 {
     [Fact]
-    public void Client_MustNever_ReferenceDataAccessDirectly()
+    public void Client_MustNever_ReferenceRepositoriesDirectly()
     {
-        NoProjects.In("/Clients/").MayReference("/DataAccess/");
+        NoProjects.In("/Clients/").MayReference("/Repositories/");
     }
 
     [Fact]
-    public void Pages_MustNever_ReferenceDataAccessDirectly()
+    public void Pages_MustNever_ReferenceRepositoriesDirectly()
     {
-        NoProjects.In("/Pages/").MayReference("/DataAccess/");
+        NoProjects.In("/Pages/").MayReference("/Repositories/");
     }
 
     [Fact]
@@ -26,9 +26,29 @@ public class LayeringTests
     }
 
     [Fact]
-    public void DataAccess_MustOnlyBe_ReferencedByManagers()
+    public void Repositories_MustOnlyBe_ReferencedByManagers()
     {
-        OnlyProjects.In("/Managers/").MayReference("/DataAccess/");
+        OnlyProjects.In("/Managers/").MayReference("/Repositories/");
+    }
+
+    [Theory]
+    [InlineData("/Clients/")]
+    [InlineData("/Pages/")]
+    [InlineData("/Managers/")]
+    [InlineData("/Services/")]
+    [InlineData("/Repositories/")]
+    [InlineData("/DependencyInjection/")]
+    public void Core_MustNever_ReferenceOuterLayers(string outerLayer)
+    {
+        NoProjects.In("/Core/").MayReference(outerLayer);
+    }
+
+    [Theory]
+    [InlineData("/Clients/")]
+    [InlineData("/Pages/")]
+    public void Managers_MustNever_ReferenceClientsOrPages(string outerLayer)
+    {
+        NoProjects.In("/Managers/").MayReference(outerLayer);
     }
 
     internal class NoProjects

@@ -9,7 +9,7 @@ namespace Directorate.Health.AuthorizationUI.Managers.AuthManager.Interfaces;
 /// such as role normalization and audit trail population.
 /// </summary>
 /// <remarks>
-/// Implementations coordinate with the DataAccess layer through
+/// Implementations coordinate with the Repositories layer through
 /// <see cref="DataAccess.AuthorizationServiceApiAccess.Auth.Interfaces.IUserApiAccess"/>
 /// and automatically populate audit fields (IssuedBy) using the current authenticated user.
 /// Role assignments are normalized to handle the "all institutions" special case where

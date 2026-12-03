@@ -16,7 +16,7 @@ your-ui-web/
     Configuration/
     Providers/                # Session and auth user providers
   Managers/
-  DataAccess/                 # HTTP client implementations
+  Repositories/               # HTTP client implementations
   Services/
     Validators/
   DependencyInjection/
