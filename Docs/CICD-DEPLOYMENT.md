@@ -355,15 +355,16 @@ After deployment, verify:
 
 ## Branch Naming Conventions
 
-Branches should follow these naming conventions:
+Branches follow the naming rules in Handbók um afhendingu hugbúnaðar (delivery handbook), chapter 6.3. Names are lowercase and the PR title equals the branch name.
 
 | Pattern | Purpose | Deployment Target |
 |---------|---------|-------------------|
-| `release/YYYY.MM.DD` | Production releases | Production |
-| `qa/YYYY.MM.DD-rcN` | QA releases | QA/Staging |
-| `test/YYYY.MM.DD-rcN` | Test releases | Development |
-| `feature/*` | Feature development | None (PR only) |
-| `bugfix/*` | Bug fixes | None (PR only) |
+| `release/YYYY.MM.DD` or `release/YYYY.MM.DD-hotfixN` | Production releases (empty PR) | Pre-Production, Production |
+| `qa/YYYY.MM.DD-rcNN` | Test releases (empty PR) | Pre-Production |
+| `test/YYYY.MM.DD` | Development releases (empty PR) | Development |
+| `feature/<description>` | New functionality or a change | None (PR only, AI review) |
+| `bug/<description>` | Bug fixes | None (PR only, AI review) |
+| `hotfix/YYYY.MM.DD-<description>` | Emergency fix, created by the buyer's technical lead only | Via `release/YYYY.MM.DD-hotfixN` |
 
 ## Security Considerations
 
